@@ -1,0 +1,8 @@
+# Verified with Python 3.12.3: scripts/run_all.py passes with exactly these versions.
+sympy==1.12
+mpmath==1.2.1
+numpy==1.26.4
+scipy==1.11.4
+# Only for scripts/fig_cusp_visualisation.py, which is not part of run_all.py.
+matplotlib==3.6.3
+pillow==10.2.0
