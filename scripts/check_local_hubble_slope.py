@@ -10,7 +10,11 @@
     n = 2 changes j_app (attributed radiation < 0, excluded by the contact); n = 3 keeps q_app and j_app,
     b = 0.224321, and with lambda = T(0) (clock age 0.9585 tau0, local value 1/t_A0) the comoving distance to
     z = 1090 grows by 7.1 per cent and H there falls by 17 per cent at fixed tau0.
+(e) The SH0ES reading of the local slope (q0 = -0.55 and the window 0.0233 < z < 0.15 of Riess et al. 2022, j0 = 1)
+    applied to the comparator returns H0 = 1/tau0 to 4e-4; j0 = 0 or 2 moves it by less than 0.2 per cent.
 Units tau0 = 1, c = 1.
+(f) The factor 1/T(0) = 1.043 is about half of the ratio 1.084 of the ladder and microwave-background values of
+    the Introduction (h = 0.7304 and 0.6736).
 """
 import numpy as np
 import sympy as sp
@@ -80,4 +84,26 @@ H_rec = np.exp(-res[3][0] * (1090 / 1091) ** 3) / T0     # H_b/H_* at z = 1090, 
 print(f"(d) n = 3: H at z = 1090 relative to the comparator at fixed tau0 = {H_rec:.4f}")
 assert abs(H_rec - 0.834) < 1e-3
 assert abs(1 / T0 - 1.0433) < 5e-4                  # local value raised by 4.3 per cent at lambda = T(0)
+# (e) the slope of the local Hubble diagram as SH0ES reads it: the cosmographic luminosity distance with
+#     q0 = -0.55 (Riess et al. 2022, Sect. 5) and the LCDM jerk j0 = 1, fitted over the Hubble-flow window
+#     0.0233 < z < 0.15 (Riess et al. 2022, Sect. 6.7), to the luminosity distance of the comparator H0 E(z).
+#     Least squares in magnitudes on a uniform grid; H0_fit/H0 is the factor by which the inferred value departs.
+def dl_cosmo(x, q0, j0):
+    return x * (1 + 0.5 * (1 - q0) * x - (1 - q0 - 3 * q0 ** 2 + j0) * x ** 2 / 6)
+
+
+zw = np.linspace(0.0233, 0.15, 400)
+dl_true = np.array([(1 + x) * quad(lambda y: 1 / Es(y), 0, x)[0] for x in zw])
+slope = {}
+for j0 in (0.0, 1.0, 2.0):
+    slope[j0] = float(np.exp(np.mean(np.log(dl_cosmo(zw, -0.55, j0) / dl_true))))
+    print(f"(e) q0 = -0.55, j0 = {j0:.0f}: H0_fit/H0 = {slope[j0]:.5f}")
+assert abs(slope[1.0] - 1) < 5e-4                   # 1/tau0 to 4e-4 with the SH0ES law
+assert max(abs(v - 1) for v in slope.values()) < 3e-3   # j0 matters below 0.3 per cent in this window
+# (f) the factor 1/T(0) against the ratio of the ladder and microwave-background values quoted in the
+# Introduction, h = 0.7304 (Riess et al. 2022) and h = 0.6736 (Planck 2018): the factor is about half of the gap
+ratio = 0.7304 / 0.6736
+share = (1 / T0 - 1) / (ratio - 1)
+print(f"(f) 1/T(0) = {1 / T0:.4f} against the ratio {ratio:.4f}: {100 * share:.0f} per cent of the gap")
+assert abs(1 / T0 - 1.043) < 5e-4 and abs(ratio - 1.084) < 5e-4 and 0.45 < share < 0.55
 print("check_local_hubble_slope: OK")
