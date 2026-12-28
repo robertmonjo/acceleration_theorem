@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """The redshift law of the reconstruction, derived from its homothety.
 
-The manuscript uses 1 + z = t_0 / (t_e sqrt(g_00(r'_e))). This script derives it.
+The redshift law 1 + z = t_0 / (t_e sqrt(g_00(r'_e))) of the paper is derived here.
 
 Part A. xi = t d_t is a homothetic vector of the observer metric: L_xi g = 2 g. Every component
-of Eq. (5) is t^2, t dt or dt^2 times a function of r' alone, and t d_t rescales all three alike.
+of Eq. eq:metric is t^2, t dt or dt^2 times a function of r' alone, and t d_t rescales all three alike.
 
 Part B. Along an affinely parametrised null geodesic with tangent p, the quantity g(xi, p) is
 conserved: its derivative is (1/2)(L_xi g)(p, p) = g(p, p) = 0.

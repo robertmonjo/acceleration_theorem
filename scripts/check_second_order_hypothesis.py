@@ -73,7 +73,7 @@ assert sp.series(2*sp.atan(g/2), g, 0, 5).removeO().coeff(g, 3) == sp.Rational(-
 
 print()
 print("=" * 88)
-print("C. and the structure is genuinely 2-jet: it breaks at third order")
+print("C. and the structure is a 2-jet one: it breaks at third order")
 print("=" * 88)
 L3a, L3b = sp.simplify(La[2]), sp.simplify(Lb[2])
 print(f"  L_3 without envelope = {L3a}")

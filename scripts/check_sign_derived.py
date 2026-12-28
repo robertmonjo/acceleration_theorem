@@ -11,6 +11,9 @@ For a perspective projection with the pole at u = -a u_0 and the plane at u = u_
 the t-dependence is explicit, so Lambda_t can be signed rather than assumed.  Two conditions
 appear, and both are geometric: the pole must lie on the far side of the plane (1+a > 0), and the
 domain must stay inside gamma < pi/2, which for gamma_k = arccos(1-k/2) means k < 2.
+
+Notation of this script: s is the exponent alpha of eq:idfactor, Lambda the projection factor
+Delta, and a the pole parameter zeta of eq:perspective.
 """
 import sympy as sp
 
@@ -47,11 +50,11 @@ c1 = sp.simplify(s_*Lt*(-nu*t0))
 print(f"  Lambda_t at the observer = {Lt}")
 print(f"  c_1 = s Lambda_t t'(0) = {c1}")
 assert sp.simplify(sp.sqrt(k)*c1.subs(nu, 1/sp.sqrt(k)) - s_/(1 + aa)) == 0, \
-       "c_1 en unitats de distancia no es s/(1+a)"
-assert sp.simplify(sp.diff(sp.sqrt(k)*c1.subs(nu, 1/sp.sqrt(k)), k)) == 0, "c_1 depen de k"
-print("  [asserts: c_1 = s/(1+a) en unitats de distancia, i independent de k]")
+       "c_1 in distance units is not s/(1+a)"
+assert sp.simplify(sp.diff(sp.sqrt(k)*c1.subs(nu, 1/sp.sqrt(k)), k)) == 0, "c_1 depends on k"
+print("  [asserts: c_1 = s/(1+a) in distance units, and independent of k]")
 print(f"  so for a > -1 and s > 0:  c_1 > 0,  q_app = {sp.simplify(-2*c1)} < 0")
-print("\n  THEOREM (sign).  For an identification of the form eq:construction whose projection")
+print("\n  THEOREM (sign).  For an identification of the form eq:idfactor whose projection")
 print("  factor is a perspective projection with the pole on the far side of the plane (a > -1),")
 print("  in a domain with k < 2, the apparent deceleration parameter is NEGATIVE.  No fit, no")
 print("  class, no tangency.")
@@ -67,18 +70,18 @@ for lab, av in [("CQG 2023, stereographic", 1),
                 ("pole sitting AT the tangency (sec. 71.3)", -7)]:
     c1v = float(sp.N(c1.subs({aa: av, s_: sp.Rational(1,2), nu: 1})))
     print(f"  {lab:<40}{float(av):>9.3f}{float(1+av):>8.3f}{c1v:>11.6f}{-2*c1v:>11.6f}")
-print("\n  The last row is the one that came out DECELERATING in section 71.3, and it is exactly")
-print("  the one with 1 + a < 0: the pole would have to sit beyond the observer's own plane.")
-print("  So that earlier negative result was not an accident; it violates the sign condition.")
+print("\n  The last row is the one that gives DECELERATION, and it is exactly the one with")
+print("  1 + a < 0: the pole would have to sit beyond the observer's own plane. Its")
+print("  deceleration is therefore the sign condition at work, not an accident.")
 
 print()
 print("=" * 90)
-print("E. why this does not collide with the no-go on the sign")
+print("E. why a global condition cannot do what the construction does")
 print("=" * 90)
-print("  The no-go (Theorem 46) says no GLOBAL condition on the identification can fix c_1,")
+print("  No GLOBAL condition on the identification can fix c_1,")
 print("  because c_1 is two-jet data: its witness adds A gamma'^3/(gamma_k - gamma') with A free,")
 print("  which meets any global requirement for any c_1.  That witness is written directly as a")
-print("  function of gamma'.  It is NOT of the form eq:construction with a perspective factor, so")
+print("  function of gamma'.  It is NOT of the form eq:idfactor with a perspective factor, so")
 print("  it is outside the hypothesis here.  What fixes the sign is not a global condition but the")
 print("  CONSTRUCTION: once the identification is a perspective factor sampled along the past")
 print("  light cone, the sign of c_1 is the sign of (1+a) cos(gamma), and both factors are")

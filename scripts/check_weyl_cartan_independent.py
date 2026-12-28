@@ -9,7 +9,7 @@ indices, the signature and the conventions.
 So everything is recomputed here by a DIFFERENT PATH and compared with
 `check_weyl_component.py` and `check_weyl_invariant.py`:
 
-  route g00 (the direct one):  metric -> Christoffel -> Riemann -> Ricci -> Weyl
+  route A (the direct one):    metric -> Christoffel -> Riemann -> Ricci -> Weyl
   route B (this one):        orthonormal coframe -> dtheta^a -> connection -> Omega^a_b -> Weyl
 
 They share no intermediate step. Route B computes no Christoffel symbol at all.
@@ -223,11 +223,11 @@ print()
 print(BAR)
 print("COMPARISON with eq:weylinv of the manuscript:  C C = (4 k^2/3) r^4 / t^4 + O(r^7)")
 print(BAR)
-esperat = sp.Rational(4, 3) * k**2 * rr**4 / t**4
+expected = sp.Rational(4, 3) * k**2 * rr**4 / t**4
 leading = sp.simplify(sp.expand(ser).coeff(rr, 4))
 print("  coefficient of r^4 (Cartan):", sp.simplify(leading))
-print("  expected                   :", sp.simplify(esperat.coeff(rr, 4)))
-assert sp.simplify(leading - esperat.coeff(rr, 4)) == 0, "the leading term does NOT agree"
+print("  expected                   :", sp.simplify(expected.coeff(rr, 4)))
+assert sp.simplify(leading - expected.coeff(rr, 4)) == 0, "the leading term does NOT agree"
 print("  AGREES")
 
 # ==================================================================================
@@ -237,27 +237,27 @@ print()
 print(BAR)
 print("CONTROL 3  the sign convention, calibrated against the manuscript itself")
 print(BAR)
-print("  Appendix B.2 makes two claims about signs:")
+print("  Two signs fixed by the conventions of the paper (Appendix app:ricci):")
 print("     R_FLRW = -6(1-q)H^2   and   R(t,0) = -6k/t^2")
 tt, xx, yy, zz = sp.symbols("t x y z", real=True)
 af = sp.Function("a", positive=True)(tt)
 Hf = sp.diff(af, tt) / af
 qf = -sp.diff(af, tt, 2) * af / sp.diff(af, tt) ** 2
-esperat_flrw = sp.simplify(-6 * (1 - qf) * Hf ** 2)
+expected_flrw = sp.simplify(-6 * (1 - qf) * Hf ** 2)
 E_f = sp.Matrix([[1, 0, 0, 0], [0, af, 0, 0], [0, 0, af, 0], [0, 0, 0, af]])
 _, _, R_cartan_flrw, _ = cartan_curvature(E_f, [tt, xx, yy, zz])
-ok_flrw = sp.simplify(R_cartan_flrw - esperat_flrw) == 0
+ok_flrw = sp.simplify(R_cartan_flrw - expected_flrw) == 0
 print("  does Cartan reproduce R_FLRW = -6(1-q)H^2 ?", ok_flrw)
 assert ok_flrw, "Cartan does not reproduce the FLRW identity of the manuscript"
 
 R_obs = sp.simplify(sp.limit(sp.simplify(Rs2), rr, 0))
 print("  Cartan gives R(t,0) =", R_obs, "  and the manuscript says -6k/t^2 =", -6 * k / t ** 2)
 assert sp.simplify(R_obs + 6 * k / t ** 2) == 0, "Cartan does not reproduce R(t,0) of the manuscript"
-print("  => the Cartan route uses THE SAME convention as Appendix B.2.")
+print("  => the Cartan route uses THE SAME convention as Appendix app:ricci.")
 print("     (and as `check_ricci_base.py`, which asserts R(t,0) = -6k/t^2)")
 
 # ==================================================================================
-# THE COMPONENT, against the corrected manuscript
+# THE COMPONENT, against eq:weyl
 # ==================================================================================
 print()
 print(BAR)
@@ -272,7 +272,7 @@ for aa in range(4):
 Cc = sp.simplify(Cc)
 ser_c = sp.expand(sp.series(Cc, rr, 0, 5).removeO())
 print("  Cartan                       : C_trtr =", ser_c)
-print("  eq:weyl of the manuscript (g00.2): C_trtr =", sp.expand(rr**2 / 3 + rr**4 / 3))
+print("  eq:weyl, Appendix app:weyl   : C_trtr =", sp.expand(rr**2 / 3 + rr**4 / 3))
 print("  difference                   :", sp.expand(ser_c - (rr**2 / 3 + rr**4 / 3)))
 assert sp.expand(ser_c - (rr**2 / 3 + rr**4 / 3)) == 0, "Cartan does not reproduce eq:weyl"
 print("  => THEY AGREE, term by term.")

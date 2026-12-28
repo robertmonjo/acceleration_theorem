@@ -1,5 +1,5 @@
 """A lapse that is homothetic at the observer and equal to the integrated time from a redshift z_b < 0.07 on: the
-acceleration split between the spatial projection and the clocks (Remark rem:splitlapse), with the local results of
+acceleration split between the spatial projection and the clocks (Appendix app:densities), with the local results of
 the theorem and a finite acoustic horizon.
 
 ds^2 = A(tau)^2 dtau^2 - tau^2 (dchi^2 + S(chi)^2 dOmega^2), tau0 = 1, z = tau0/tau - 1 (the redshift does not depend

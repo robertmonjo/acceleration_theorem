@@ -1,6 +1,6 @@
 """Why the identification fails to be C^2 at the observer: the light cone, not the projection.
 
-Proposition 16 says Phi(x) = h(|x|)x is C^2 at the origin iff h'(0) = 0, and c_1 is h'(0) up to
+Proposition prop:regularity says Phi(x) = h(|x|)x is C^2 at the origin iff h'(0) = 0, and c_1 is h'(0) up to
 normalisation.  So c_1 != 0 means the map carries a |x|x term: C^1 but not C^2.
 
 The question this settles: where does h'(0) != 0 come from?  Not from any pathology of the

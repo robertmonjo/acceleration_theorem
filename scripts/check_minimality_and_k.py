@@ -1,5 +1,6 @@
-"""Two things: (1) PROVE the minimality of H2, rather than report that no weaker
-hypothesis is known; (2) carry `k` to the end and substitute k=1 only at the end.
+"""Two checks: (1) the minimality of H2, the affine clock (Assumption ass:clock), given H1, the
+finite-time origin (Assumption ass:origin), proved as an equivalence; (2) `k` carried to the end,
+with k=1 substituted only at the end.
 
 Run:  python check_minimality_and_k.py
 """
@@ -16,12 +17,11 @@ print("=" * 78)
 
 # ================================================================= 1
 print("""
-1. MINIMALITY OF THE HYPOTHESES: a proof, not the absence of a counterexample
+1. MINIMALITY OF THE HYPOTHESES
 
-   Saying "no weaker one is known" is a confession, not a theorem. The correct statement
-   is an EQUIVALENCE, and it takes two lines.
+   The minimality statement is an EQUIVALENCE, and it takes two lines.
 
-   Statement. Within the class of the Lemma (hypersurfaces `Sigma = {|y| = R(t)}` with `R`
+   Statement. Within the class of Proposition prop:cone (hypersurfaces `Sigma = {|y| = R(t)}` with `R`
    in `C^2`), let `C` be any condition on the profile `R` that the cone satisfies. If
 
        C  &  H1   ==>   Sigma is the cone,
@@ -40,9 +40,7 @@ print("""
    Reading. The pair (H1, H2) is not merely sufficient: it is EQUIVALENT to the conclusion.
    There is no slack to remove. This holds for any minimal hypothesis: if `H => C` and `H`
    is minimal, then `H <=> C`. So equivalence with the conclusion is not a defect of H2, it
-   is what minimality means. What distinguishes equivalent formulations is not logical
-   strength but WHAT each one says: scale covariance speaks of which data are "available"
-   (a meta-statement) and of the form of `R` itself; H2 speaks of a clock.
+   is what minimality means. H2 states it as a property of a clock.
 """)
 
 # check of the equivalence, in both directions
@@ -133,9 +131,8 @@ print("\n" + "=" * 78)
 print("""
 CONCLUSIONS
 
-  1. The minimality of H2 is a THEOREM, not the absence of a counterexample: together with
-     H1, the hypothesis is EQUIVALENT to the conclusion, so it admits no weakening. That
-     does not make it suspect: it is what being minimal means.
+  1. The minimality of H2 is a THEOREM: together with H1, the hypothesis is EQUIVALENT to
+     the conclusion, so it admits no weakening.
   2. The whole chain can be written in `k`, and the figures follow by substitution at the
      end. The relation `Omega_m = (2/3)(1 + q_app)` is an identity in `k`; `k = 1` only
      picks the point.

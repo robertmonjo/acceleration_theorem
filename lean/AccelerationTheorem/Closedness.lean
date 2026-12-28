@@ -1,7 +1,8 @@
 /-
 Spatial closedness without homogeneity: the packing argument, proved.
 
-Manuscript: `prop:closedness`, with the hypothesis `eq:ballfloor` of `def:ballvolume`.
+Manuscript: the closedness of the slices under conditions weaker than homogeneity, Section
+`sec:assumptions`, with a floor on the volume of the balls of fixed radius.
 
 This is the step that the Lean development of Ref. [MonjoJGP] carries as a field of a
 structure (`finiteVolume_implies_closed`) rather than as a theorem. Here it is proved.
@@ -9,12 +10,12 @@ structure (`finiteVolume_implies_closed`) rather than as a theorem. Here it is p
 What is assumed, and why:
 
 * `ProperSpace X` is exactly what Hopf--Rinow supplies for a complete Riemannian
-  manifold, and it is what the manuscript's proof invokes at that point ("since
-  `(Σ,h)` is complete, Hopf--Rinow implies that closed metric balls are compact").
+  manifold, and it is what the proof invokes at that point (since `(Σ,h)` is complete,
+  Hopf--Rinow implies that closed metric balls are compact).
   Mathlib has no Riemannian Hopf--Rinow, so the conclusion of that theorem enters as a
   hypothesis here.
-* `IsFiniteMeasure μ` is the finite slice volume, which the manuscript derives from the
-  finite-time Big Bang and regularity; that derivation uses no property of the slice
+* `IsFiniteMeasure μ` is the finite slice volume, which follows from the finite-time Big
+  Bang and regularity (Definition `def:foliation`); that derivation uses no property of the slice
   geometry and is a separate step.
 
 Everything else is proved: the ball floor bounds the size of every separated set, a
@@ -56,7 +57,7 @@ theorem closedBall_disjoint_of_dist_gt {x y : X} {r : ℝ} (h : 2 * r < dist x y
 /-- **The packing bound.** The balls of a separated set are disjoint, so the floor `v₀`
 on each of them multiplies up against the total volume.
 
-Manuscript: the displayed chain of `prop:closedness`. -/
+This is the displayed chain of the packing argument. -/
 theorem card_mul_le_measure_univ (μ : Measure X)
     {r : ℝ} {v₀ : ℝ≥0∞} (hfloor : ∀ x : X, v₀ ≤ μ (closedBall x r))
     {s : Finset X} (hs : Separated r s) :
@@ -137,10 +138,10 @@ theorem exists_mem_dist_le {r : ℝ} (hr : 0 < r) {s : Finset X}
   rw [Finset.card_insert_of_notMem hynot] at hle
   omega
 
-/-- **Spatial closedness without homogeneity.** Manuscript: `prop:closedness`.
+/-- **Spatial closedness without homogeneity.**
 
-A slice of finite volume whose geometry is uniformly non-degenerate, in the sense of
-`eq:ballfloor`, is compact. Homogeneity is not used: what the argument consumes is the
+A slice of finite volume whose geometry is uniformly non-degenerate, in the sense of a
+floor `v₀` on the volume of the balls of radius `r`, is compact. Homogeneity is not used: what the argument consumes is the
 floor `v₀`, which homogeneity supplied as an equality between ball volumes. -/
 theorem compactSpace_of_ballFloor [ProperSpace X] (μ : Measure X) [IsFiniteMeasure μ]
     {r : ℝ} (hr : 0 < r) {v₀ : ℝ≥0∞} (hv : v₀ ≠ 0) (hvt : v₀ ≠ ⊤)

@@ -35,7 +35,7 @@ BLOCKS = [
          "Weyl, Ricci and the scalar in the exact conventions of the Lean development"),
     ]),
     ("C", "Redshift and the base two-jet", [
-        ("check_redshift.py", "1+z = t_o/(t_e sqrt(A_e)) from the homothety"),
+        ("check_redshift.py", "1+z = t_0/(t_e sqrt(g00(r'_e))) from the homothety"),
         ("check_u_normalisation.py", "u = nu gamma', and not sqrt(k) gamma'"),
         ("check_base_jet_steps.py",
          "the steps of Appendix A: the arc has j = 2, the optical base D_M has j_base = k - 1"),
@@ -72,7 +72,7 @@ BLOCKS = [
         ("check_cone_cumulants.py",
          "with the factor read in the proper time tau/tau0 = 1/(1+z), the perspective factor has "
          "c_1 = alpha/(1+zeta) and varrho = gamma_k/(1+zeta) at k = 1, the conformal chart times "
-         "(tau0/tau)^s has varrho = gamma_k/(6s); the counterexample of Prop. finite lies below one on "
+         "(tau0/tau)^s has varrho = gamma_k/(6s); the positive factor that is not expansive lies below one on "
          "0.5275 < gamma' < 1.0357; the arctan envelope keeps F(d) > d for alpha > 0.038517"),
         ("check_projected_metric.py",
          "the reconstruction in comoving synchronous form, chi = log(1+z), D_M = S(chi); the projected "
@@ -113,7 +113,7 @@ BLOCKS = [
          "data): the ladder against the Planck age read as tau0, 2.1 sigma, and against the apparent-shape "
          "readings of the CMB, the chronometers and the Planck age, mean 67.92 +- 0.11, 4.9 sigma"),
         ("check_split_lapse.py",
-         "Remark rem:splitlapse: a lapse joined to (1+z)/H_app by an exact C-infinity cutoff equals it bit for bit "
+         "Appendix app:densities: a lapse joined to (1+z)/H_app by an exact C-infinity cutoff equals it bit for bit "
          "from z_b = 0.05 < 0.07 on, is 1 near the observer (R_uu = 0 with its derivatives), has a transient "
          "q_A = -1.24 in the junction, keeps the jet of g', and gives the integrated-time acoustic horizon; joint "
          "chi2 flat for z_b <= 0.5"),
@@ -160,9 +160,9 @@ BLOCKS = [
          "expansiveness is independent: a regular, positive factor giving an "
          "inferred acceleration can still contract inside the chart"),
         ("check_growth_local_vs_global.py",
-         "of the growth clause, the value at the observer is a consequence of the "
-         "size law, while the global clause is independent and is used only for "
-         "the finite-baseline half"),
+         "of a growth condition, the value at the observer follows from the size "
+         "law, while growth on the whole chart is independent and matters only "
+         "for the sign at every finite distance"),
         ("check_past_is_smaller_from_metric.py",
          "the earlier slice is smaller: at a fixed comoving label the proper radial "
          "distance on the slice of ambient time t is t/t_0 of its value today, with no k "
@@ -199,9 +199,9 @@ BLOCKS = [
         ("check_c2_classification.py", "which functions are C^2 and which are not"),
         ("check_zeta_domain.py",
          "the extent of the slice confines the perspective pole to zeta in (-1,1], "
-         "so c_1 >= s/2; regularity on the cone narrows it to Z_k, in check_cone_cumulants.py"),
+         "so c_1 >= alpha/2; regularity on the cone narrows it to Z_k, in check_cone_cumulants.py"),
         ("check_sign_derived.py",
-         "the perspective factor gives c_1 = s/(1+zeta) for every k, positive whenever zeta > -1"),
+         "the perspective factor gives c_1 = alpha/(1+zeta) for every k, positive whenever zeta > -1"),
         ("check_finite_baseline_sign.py",
          "the secant q_sec(D) < 0 at every finite D, including at c_1 = 0"),
         ("check_mock_observations.py",
@@ -215,7 +215,7 @@ BLOCKS = [
         ("check_dbase_series_z5.py",
          "the arc d(z) to z^5: the cubic vanishes and k enters only at fifth order"),
         ("check_adm_lapse.py",
-         "the ADM lapse is N = sqrt(A+r^2), not A: the cross term brings a shift"),
+         "the ADM lapse is N = sqrt(g00 + r'^2), not sqrt(g00): the cross term brings a shift"),
         ("check_dL_jet_coefficients.py",
          "d_L = z + (1/2+c_1)z^2 + (c_2-k/6)z^3: the jets, decoupled by order"),
         ("check_closedness_weakening.py",
@@ -231,7 +231,7 @@ BLOCKS = [
         ("check_qsec_published_maps.py",
          "q_sec < 0 for ALL published projections: the composite, not the envelope"),
         ("check_weyl_cartan_independent.py",
-         "Weyl by the Cartan route, with no Christoffels: confirms A.2 and B.2"),
+         "Weyl by the Cartan route, with no Christoffels: confirms Appendices app:weyl and app:ricci"),
         ("check_cusp_is_dynamical.py",
          "the cusp as a dynamical manifold: V -> 0 yes, homogeneous no, compact no"),
         ("check_plain_vs_cumulant_ratio.py",
@@ -251,7 +251,7 @@ BLOCKS = [
         ("check_general_reduction.py", "the tangency proposition with a generic f"),
         ("check_tangency_meaning.py", "the double root as a tangency"),
         ("check_hubble_omega.py", "the Hubble tension read in Omega_m and Omega_Lambda"),
-        ("check_table_varrho.py", "every entry of the table in Section 5"),
+        ("check_table_varrho.py", "every entry of Table tab:varrho and the comparison that follows it"),
         ("check_local_global_pairing.py", "local against local and global against global"),
         ("check_omega_q_identity.py",
          "Omega_m = 2(1+q_0)/3 is an identity of the comparator"),

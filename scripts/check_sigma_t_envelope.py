@@ -12,7 +12,7 @@ reports that its constants become real at
     sigma_t = +- 2.416113322(1) i .
 
 This script shows what that number is.  Written as an envelope in the sense of Eq.
-(eq:construction), the class is W(u) = sigma_t arctan(u/sigma_t), whose only
+eq:idfactor, the class is W(u) = sigma_t arctan(u/sigma_t), whose only
 contribution is w_3 = -1/(3 sigma_t^2).  An imaginary sigma_t = i tau is the real odd envelope
 tau artanh(u/tau), with w_3 = +1/(3 tau^2) > 0, and tau is fixed in closed form by requiring the
 double root of the matching quadratic to sit at zero attributed radiation with the comoving arc d

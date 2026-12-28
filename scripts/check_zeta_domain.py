@@ -5,8 +5,8 @@ present is the sphere |y| = nu t_o, whose points have y^4 in [-nu t_o, +nu t_o].
 to be a point of the axis segment that the slice spans therefore bounds zeta on both sides at once:
 y^4 <= +1 gives zeta >= -1 and y^4 >= -1 gives zeta <= 1, in units of nu t_o.  Removing the
 degenerate endpoint leaves zeta in (-1, 1], so the condition zeta > -1 is not a hypothesis of the
-theorem but a consequence of where a pole can be.  The upper end is new information: it bounds the
-jet coefficient from below.
+theorem but a consequence of where a pole can be.  The upper end bounds the jet coefficient from
+below.  Notation of this script: s is the exponent alpha of eq:idfactor.
 """
 import sympy as sp
 

@@ -77,7 +77,7 @@ assert abs(float(locus - c2_delta) - float(w3crit_1)) < 1e-9
 
 # and the scaling itself is checked, which is what the printed line claims
 print()
-print("  the scaling in k, away from the point where every version agrees:")
+print("  the scaling in k, away from k = 1, where k w_3 and k w_3/gamma_k^2 give the same value:")
 print("      %-8s %-16s %s" % ("k", "w_3crit", "(varrho = 1)"))
 for kv in (sp.Integer(1), sp.Rational(3, 2), sp.Integer(2)):
     print("      %-8s %-16.10f" % (kv, float(sp.N(w3crit.subs({kk: kv, rr: 1})))))

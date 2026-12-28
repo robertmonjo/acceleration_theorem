@@ -42,7 +42,7 @@ print(f"  quadratic  = {sp.factor(k2)}          standard: -(1+q_0)/2")
 print(f"  cubic      = {sp.factor(k3)}")
 print(f"  is it (2 + 4q + 3q^2 - j)/6 ?  {sp.simplify(k3 - (2 + 4*q0 + 3*q0**2 - j0)/6) == 0}")
 print(f"  is it (1 + q + 3q^2 - j)/6 ?   {sp.simplify(k3 - (1 + q0 + 3*q0**2 - j0)/6) == 0}"
-      "    <- the wrong formula")
+      "    <- a different cubic")
 
 print()
 print("=" * 84)

@@ -1,4 +1,4 @@
-"""Reading Table 1 as local against local and global against global.
+"""Reading Table tab:varrho as local against local and global against global.
 
 The two schemes of Ref. MonjoCS2023 are a local and a global one, and the determinations split the
 same way: supernova samples on their own are a local measurement, while baryon acoustic

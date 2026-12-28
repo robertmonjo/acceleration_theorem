@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
-"""The hypothesis ALREADY in Prop. 4.4 gives acceleration at finite distance.
+"""A projection factor monotone along the cone gives acceleration at every finite distance.
 
-Prop. 4.4 assumes:  Delta monotone along the cone,  Delta(t_0,0) = 1,  alpha > 0,
-                    envelope  cal_F(u) = u + w_3 u^3 + ...
+Assume:  Delta monotone along the cone,  Delta(t_0,0) = 1,  alpha > 0,
+         envelope  cal_F(u) = u + w_3 u^3 + ...
 
-Hence  Delta >= 1  (already written in the manuscript), since  u = gamma' Delta^alpha >= gamma'.
+Hence  Delta >= 1,  and  u = gamma' Delta^alpha >= gamma'.
 If the envelope does not contract,  F(d) >= d,  and the SECANT
 
     q_sec(D) := -2 (F(D) - D) / D^2  <= 0   for EVERY D,
 
 with strict inequality wherever Delta > 1. No condition is placed on the observer.
+Definition def:projfactor assumes nothing about the growth of Delta: monotonicity is the extra
+hypothesis of this finite-distance statement.
 """
 import numpy as np
 
@@ -104,7 +106,7 @@ print("    q_sec(0.25) = %+.6f ,  q_sec(0.9) = %+.6f" % (q_sec(F, np.array([0.25
                                                          q_sec(F, np.array([0.9]))[0]))
 assert abs(q_sec(F, np.array([0.25]))[0]) < 1e-12 and q_sec(F, np.array([0.9]))[0] < 0
 print("  => monotone (not strict) gives q_sec <= 0; STRICTLY monotone gives < 0.")
-print("     That is the only thing to add, and it is the natural one for a projection.")
+print("     That is the only extra hypothesis, and it is the natural one for a projection.")
 
 print("\n" + "=" * 76)
 print("D) The limit z -> infinity with an arctan envelope: exact saturation")

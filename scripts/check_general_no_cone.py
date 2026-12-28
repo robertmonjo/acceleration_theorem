@@ -29,12 +29,12 @@ print("   q_app - q_base =", sp.simplify(q_app - qb), "   <-- shift, for EVERY b
 assert sp.simplify(q_app - qb + 2 * c1) == 0
 print("   j_app =", sp.simplify(sp.expand(j_app)))
 assert sp.simplify(j_app - (jb - 2 * c1 - 6 * c1 * qb + 12 * c1**2 - 6 * c2)) == 0
-print("   => agrees with eq:jetgeneral of the manuscript. No hypothesis on the base.")
+print("   => agrees with eq:jetgeneral. No hypothesis on the base.")
 
 print("\n" + "=" * 78)
 print("B) The sign of the shift, with no cone")
 print("=" * 78)
-print("   Def. 4.4 gives Delta strictly increasing and Delta(0)=1, so c_1 = sqrt(k) alpha")
+print("   A factor increasing along the cone with Delta(0)=1 has c_1 = sqrt(k) alpha")
 print("   d_gamma' Delta|_0 >= 0 , and therefore")
 print()
 print("      q_app - q_base = -2 c_1 <= 0        for ANY base")
@@ -61,7 +61,7 @@ print("\n" + "=" * 78)
 print("D) The boundary: what is lost without the cone")
 print("=" * 78)
 for item, verd in [("closedness of the leaves", "SURVIVES with inf_x vol(B(x,r)) > 0"),
-                   ("radial machinery (Def. 4.2)", "needs ISOTROPY at the observer"),
+                   ("radial machinery (def:radialmap)", "needs ISOTROPY at the observer"),
                    ("q_app - q_base = -2c_1", "SURVIVES, no hypothesis on the base"),
                    ("q_sec < 0 at finite distance", "SURVIVES, it is Delta > 1"),
                    ("q_base = 0 , j_base = k - 1", "LOST: they come from the cone"),

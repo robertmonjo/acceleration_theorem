@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""What exactly is g00 of the reconstructed metric?  It is not g00.
+"""The ADM lapse of the reconstructed metric, and how it differs from g00 and sqrt(g00).
 
-eq:metric of theorem.tex, signature (+,-,-,-):
+eq:metric of the paper, signature (+,-,-,-):
 
     g = g00 dt^2 - (t/t_0)(2r'/b) dt dr' - (t^2/t_0^2)(1/b^2) dr'^2 - (t^2/t_0^2) r'^2 dOmega_2^2
 
@@ -16,12 +16,11 @@ b = sp.sqrt(1 - k * r**2)
 g00 = 1 + 2 * (b - 1) / k
 a2 = (t / t0)**2                      # the factor t^2/t_0^2
 
-g00 = g00
 g0r = -sp.Rational(1, 2) * (t / t0) * (2 * r / b)   # the coefficient of dt dr' is 2*g0r
 grr = -a2 / b**2                                   # with signature (+,-,-,-)
 
 print("=" * 78)
-print("g00) ADM decomposition: gamma_rr, beta^r, N")
+print("A) ADM decomposition: gamma_rr, beta^r, N")
 print("=" * 78)
 gam_rr = -grr                          # spatial metric, positive definite
 print("   gamma_rr =", sp.simplify(gam_rr))
@@ -43,7 +42,7 @@ assert sp.simplify(N2 - (g00 + r**2)) == 0
 print("   => EQUAL. The lapse is  N = sqrt(g00 + r'^2) ,  not sqrt(g00) and not g00.")
 
 print("\n" + "=" * 78)
-print("C) It agrees with the identity already written in the manuscript")
+print("C) In the angle, N^2 is the radicand of eq:lnzangle")
 print("=" * 78)
 ident = 1 - (1 - sp.cos(sp.symbols("gamma")))**2 / k
 G = sp.symbols("gamma")
@@ -59,7 +58,7 @@ print("\n" + "=" * 78)
 print("D) Where each one vanishes: g00 and N do NOT vanish at the same place")
 print("=" * 78)
 gk = sp.acos(1 - k / 2)
-print("   g00 = 0  at  gamma_k = arccos(1-k/2)   (definition of gamma_k in the manuscript)")
+print("   g00 = 0  at  gamma_k = arccos(1-k/2)   (eq:gammak)")
 A_ang = sp.simplify(g00.subs(sp.sqrt(1 - k * r**2), sp.cos(G)).subs(r**2, sp.sin(G)**2 / k))
 assert sp.simplify(A_ang.subs(G, gk)) == 0
 print("   checked: g00(gamma_k) = 0")
@@ -70,15 +69,15 @@ for kv in [1, sp.Rational(1, 2), 2]:
     v = float(sp.N(N2_at_gk.subs(k, kv)))
     print("     k = %-4s  N^2(gamma_k) = %.6f" % (kv, v))
     assert v > 0
-print("   => at gamma_k what vanishes is g_00, not g00. What is lost is the")
-print("      time direction of the CHART, and the manuscript states it that way.")
+print("   => at gamma_k what vanishes is g_00, the squared norm of d_t, while N stays")
+print("      positive: what is lost there is the time direction of the CHART.")
 
 print("\n" + "=" * 78)
-print("E) Notation verdict")
+print("E) Summary")
 print("=" * 78)
-print("   g00 = g_00               <- the manuscript calls this g00: IMPRECISE")
+print("   g00 = g_00               <- the coefficient of dt^2, not a lapse")
 print("   N = sqrt(g00 + r'^2)     <- the true ADM lapse")
-print("   sqrt(g00)                <- what appears in 1+z = t_0/(t_e sqrt(A_e))")
+print("   sqrt(g00)                <- what appears in 1+z = t_0/(t_e sqrt(g00(r'_e)))")
 print("                             and in U^mu = delta^mu_0/sqrt(g00): it is the NORM of d_t,")
-print("                             that is, comoving proper time, not g00.")
+print("                             that is, the rate of comoving proper time.")
 print("\nALL CHECKS PASSED.")

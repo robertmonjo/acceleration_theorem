@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """Where does  d_base(z) = z - z^2/2 + 0*z^3 + z^4/4 + (k/24 - 1/4) z^5 + O(z^6)  come from?
 
-The exact chain of theorem.tex, with k kept symbolic:
+The exact chain of the paper, with k kept symbolic:
 
     r' = nu sin(g) ,  b = cos(g) ,  g00 = 1 + 2(b-1)/k ,  nu^2 = 1/k
     g00 + r'^2 = 1 - (1 - cos g)^2 / k                      <- identity that simplifies all
     -d log t / dg = nu / ( r' + sqrt(g00 + r'^2) )          <- eq:nullslope in the angle
-    log(1+z) = log(1/t) - (1/2) log g00                     <- eq (1+z) = t_0/(t_e sqrt(A_e))
+    log(1+z) = log(1/t) - (1/2) log g00                     <- eq (1+z) = t_0/(t_e sqrt(g00(r'_e)))
     d = nu g                                              <- eq:ddef
 
 Checked here: (a) the g00 + r'^2 identity, (b) that the cubic term vanishes for every k,
@@ -23,7 +23,7 @@ g00 = 1 + 2 * (b - 1) / k
 rp = nu * sp.sin(g)
 
 print("=" * 78)
-print("g00) The identity that makes the whole chain tractable")
+print("A) The identity that makes the whole chain tractable")
 print("=" * 78)
 lhs = sp.simplify(g00 + rp**2)
 rhs = 1 - (1 - sp.cos(g))**2 / k
@@ -69,7 +69,7 @@ d_of_z = sp.expand(sum(sp.simplify(sol[a[i]]) * z**(i + 1) for i in range(5)))
 print("   d(z) =", sp.collect(sp.nsimplify(d_of_z), z))
 
 print("\n" + "=" * 78)
-print("D) Against the equation published in theorem.tex")
+print("D) Against eq:dbase")
 print("=" * 78)
 PUB = z - z**2 / 2 + 0 * z**3 + z**4 / 4 + (k / 24 - sp.Rational(1, 4)) * z**5
 print("   published :", sp.collect(PUB, z))
@@ -99,4 +99,4 @@ for i in range(1, 5):
 assert sp.simplify(sp.diff(d_of_z.coeff(z, 5), k)) == sp.Rational(1, 24)
 print("      z^1..z^4 do not depend on k; d/dk of the z^5 coefficient = 1/24.")
 print("      So the 2-jet of the comparator is free of k, and k enters only at fifth order.")
-print("\nALL CHECKS PASSED: the published equation is correct.")
+print("\nALL CHECKS PASSED: eq:dbase is exact through z^5.")

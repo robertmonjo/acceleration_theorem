@@ -5,8 +5,9 @@ The finite-time Big Bang condition of the theorem reads V(tau) -> 0 as tau -> t_
 is a condition on a DYNAMICAL MANIFOLD, not on a single leaf.  Exhibiting a leaf settles
 nothing by itself.
 
-This script builds the foliation and checks EVERY hypothesis of thm:general
-: finite-time Big Bang, regularity, completeness, non-compactness.
+This script builds the foliation and checks EVERY hypothesis of the closedness theorem of
+Ref. MonjoJGP (Definition def:foliation): finite-time Big Bang, regularity, completeness,
+non-compactness.
 H^3 is checked along the way, since it is the obvious candidate to break the theorem.
 """
 import sympy as sp
@@ -39,7 +40,7 @@ print("   lim_{t->0+} V(t) =", lim, "   <-- the finite-time Big Bang condition H
 assert lim == 0
 
 print("\n" + "=" * 80)
-print("C) And the regularity condition of thm:general?")
+print("C) And the regularity condition of Definition def:foliation?")
 print("=" * 80)
 print("   for g = -dt^2 + t^2 h :  N = 1 ,  theta = 3 (d/dt log t) = 3/t ,  dmu_t = t^3 dmu_h")
 integrand = sp.simplify((3 / t) * t**3 * vol_h)

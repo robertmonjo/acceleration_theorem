@@ -12,7 +12,7 @@ identification with this envelope is **not defined beyond it**. The restriction 
 **domain**, not of sign: where it is defined, `q_sec < 0`, as checked by
 `check_qsec_published_maps.py`.
 
-This script fixes the two numbers the manuscript has to quote.
+This script computes the two numbers quoted in the manuscript.
 """
 import numpy as np
 from scipy.optimize import brentq

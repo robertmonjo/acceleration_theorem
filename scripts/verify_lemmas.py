@@ -1,15 +1,15 @@
 """Exact symbolic checks of the lemmas of the paper.
 
-  check 1  -> Lemma 1: symmetry group of H^4
-  check 2  -> Proposition 7: R_{mu nu} u^mu u^nu = 0
-  check 3  -> Proposition 10: leading coefficient of the projections
+  check 1  -> symmetry group of the constraint nu^2 t^2 = |y|^2
+  check 2  -> Lemma lem:geometry (ii): R_{mu nu} u^mu u^nu = 0
+  check 3  -> leading coefficient of the published pole factors of cor:mechanisms
 
 Run:  python verify_lemmas.py
 """
 import sympy as sp
 
 print("=" * 72)
-print("CHECK 1 (Lemma 1): symmetry group of the constraint nu^2 t^2 = |y|^2")
+print("CHECK 1: symmetry group of the constraint nu^2 t^2 = |y|^2")
 print("=" * 72)
 t, u, r, w, nu, c, L = sp.symbols('t u r w nu c L', positive=True)
 T = t * sp.cosh(w) + u * sp.sinh(w)
@@ -32,7 +32,7 @@ print("  => Isom(eta) inter Sym(H^4) = SO(4);  no element cancels u = nu t")
 
 print()
 print("=" * 72)
-print("CHECK 2 (Proposition 7): R_{mu nu} u^mu u^nu for the comoving congruence")
+print("CHECK 2 (Lemma lem:geometry): R_{mu nu} u^mu u^nu for the comoving congruence")
 print("=" * 72)
 tt, x, th = sp.symbols('t x theta', positive=True)
 ph = sp.Symbol('phi')
@@ -62,7 +62,7 @@ print("  PASS: exactly zero  =>  rho + 3 pbar = 0,  w_eff = -1/3,  no local acce
 
 print()
 print("=" * 72)
-print("CHECK 3 (Proposition 10): leading coefficient of the projections f^1, f^2")
+print("CHECK 3 (cor:mechanisms): leading coefficient of the projections f^1, f^2")
 print("=" * 72)
 gam, p, gmax = sp.symbols('gamma p gamma_max', positive=True)
 gen = gam * (1 - gam / gmax)**(-p)

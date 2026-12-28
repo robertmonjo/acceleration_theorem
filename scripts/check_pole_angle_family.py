@@ -103,8 +103,8 @@ print("=" * 96)
 c1 = sp.Symbol("c_1")
 rho_loc = sp.pi/6                                   # its varrho with t/t0 = 1/(1+z), from part A
 c1_loc = sp.Rational(1, 4)                          # alpha/(1+zeta) with alpha = 1/2, zeta = 1
-print(f"  c_1 = alpha/(1+zeta) = {c1_loc}, which is the value Table 1 lists")
-print(f"  its true varrho = {sp.nsimplify(rho_loc)} = {float(rho_loc):.4f}, not the 0.8727 of Table 1,")
+print(f"  c_1 = alpha/(1+zeta) = {c1_loc}, which is the value Table tab:varrho lists")
+print(f"  its own varrho = {sp.nsimplify(rho_loc)} = {float(rho_loc):.4f}, not the 0.8727 of Table tab:varrho,")
 print("  that number being the varrho the contact condition would require to give Omega_m = 1/3.")
 c1star = sp.Rational(1, 9) + rho_loc/(6*gk)
 print(f"  contact point of its own class: c_1* = {sp.nsimplify(c1star)} = {float(c1star):.4f}")

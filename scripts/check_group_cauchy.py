@@ -1,6 +1,6 @@
 """Is Delta_alpha = exp(alpha*g) the general solution once the group law is imposed?
 
-Group law (theorem.tex eq:group):   Delta_alpha * Delta_beta = Delta_{alpha+beta},
+Group law:   Delta_alpha * Delta_beta = Delta_{alpha+beta},
 i.e. alpha -> Delta_alpha is a homomorphism of (R,+) into the multiplicative group
 of positive functions on [0,1).
 

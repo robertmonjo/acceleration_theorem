@@ -72,7 +72,7 @@ print("  CQG2023 local: lambda_s = 2/(1+(t/t_0)cos g) is exactly zeta = 1.")
 Dloc = perspective(1.0, t_over_t0=lambda g: 1.0 - g)
 assert abs(Dloc(0.4) - 2.0 / (1.0 + (1.0 - 0.4) * np.cos(0.4))) < 1e-12
 c1_loc = 0.5 * d_at_0(Dloc)
-print("  with alpha = 1/2 :  c_1 = %.6f  (Table 1 gives 0.25)" % c1_loc)
+print("  with alpha = 1/2 :  c_1 = %.6f  (Table tab:varrho gives 0.25)" % c1_loc)
 assert abs(c1_loc - 0.25) < 1e-5
 
 print("\n" + "=" * 78)

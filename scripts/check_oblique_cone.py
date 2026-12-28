@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Intrinsic roundness of the slices does not by itself give the cone of Proposition 2.4.
+"""Intrinsic roundness of the slices does not by itself give the cone of Proposition prop:cone.
 
 The hypersurface |y - t w| = nu t has slices that are round three-spheres of radius nu t and
 comoving lines y = t (w + nu n) that are straight, so it meets every intrinsic hypothesis of the
@@ -37,6 +37,6 @@ vals = [float(lapse.subs({nu: nv, wm: wv, chi: c})) for c in (0, sp.pi / 2, sp.p
 print("   k > 1, e.g. nu = 1/2, w = 1/4: lapse at chi = 0, pi/2, pi =", vals, "-> causal and tilted")
 assert all(v >= 0 for v in vals) and len(set(round(v, 9) for v in vals)) > 1
 
-print("\nCONCLUSION: for k > 1 the cone of Proposition 2.4 needs the radial comoving observers")
+print("\nCONCLUSION: for k > 1 the cone of Proposition prop:cone needs the radial comoving observers")
 print("of the definition; at k = 1 causality supplies it.")
 print("\nALL CHECKS PASSED.")

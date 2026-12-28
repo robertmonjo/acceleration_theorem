@@ -41,7 +41,7 @@ assert sp.simplify(Om_l.subs(c1, -q/2) - sp.Rational(2, 3)*(1 + q)) == 0
 print()
 print("  The same relation, reached through the reconstruction.  Since part A derives it without")
 print("  the reconstruction at all, the agreement is a CONSISTENCY CHECK, not a prediction:")
-print("  it shows that the matching of Section 5 is compatible with the comparator it uses.")
+print("  it shows that the matching of Section sec:densities is compatible with the comparator it uses.")
 
 print()
 print("=" * 90)

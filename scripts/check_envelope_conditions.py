@@ -1,8 +1,8 @@
-"""What the envelope W of Eq. (eq:construction) has to satisfy, and where an arctan one lands.
+"""What the envelope W of Eq. eq:idfactor has to satisfy, and where an arctan one lands.
 
-The manuscript writes the identification as F(gamma') = W(gamma' Delta) with W(xi) = xi + w_3 xi^3
-+ ... and says only that W is independent of the class parameter s.  The series as written already
-encodes three conditions that are never stated, and one of them carries the whole of Table 1:
+The identification is F(gamma') = W(gamma' Delta^alpha) with W(xi) = xi + w_3 xi^3 + ... of class
+C^3 (Definition def:projfactor).  The series encodes three conditions, and one of them carries the
+whole of Table tab:varrho:
 
   (i)   W(0) = 0 and W'(0) = 1, so that the envelope does not rescale the distance at the
         observer;
@@ -11,9 +11,9 @@ encodes three conditions that are never stated, and one of them carries the whol
         w_2 free the contact point, and hence Omega_m, could be given any value whatever;
   (iii) W of class C^3, since w_3 is a third derivative.
 
-Condition (ii) has the same origin as "regularity at the observer makes Lambda even in gamma'" in
-Proposition (prop:parity): the radial map must be odd in gamma', so Lambda is even AND W is odd.
-It is a consequence of regularity, not a new hypothesis, but it is load-bearing and unwritten.
+Condition (ii) is the normalisation of the footnote to Definition def:projfactor: only the sum of
+the linear contributions of Delta and W is observable, and the absent quadratic term makes the
+split between them unique.
 
 The script then answers the question the conditions exist for: an arctan envelope, as in variant
 (b) of the PRD 2018, is admissible, is odd, contributes only w_3, and leaves varrho untouched.
@@ -62,7 +62,7 @@ print("  it is sqrt(k)(varrho/(2 gamma_k) + w_2) instead of sqrt(k) varrho/(2 ga
 print("        varrho_effective = varrho + 2 gamma_k w_2 ,")
 print("  and a quadratic term in the envelope is indistinguishable from a different shape of the")
 print("  inner factor.  With w_2 free, varrho is not a property of Delta, the contact point is")
-print("  not determined by the class, and Table 1 says nothing.")
+print("  not determined by the class, and the entries of Table tab:varrho are not fixed.")
 rho_eff = sp.simplify(2*gk*sp.simplify(lin)/sp.sqrt(k))
 assert sp.simplify(rho_eff - (rho + 2*gk*w2)) == 0
 

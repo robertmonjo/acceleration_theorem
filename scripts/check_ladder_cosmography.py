@@ -9,7 +9,7 @@ Eqs. 5 and 9):
 with z the Hubble-diagram redshift, m_B^0 the standardized peak magnitude and M_B^0 the fiducial luminosity calibrated
 by the Cepheid hosts. R22 adopts q0 = -0.55, j0 = 1 and obtains H0 = 73.04 +- 1.04 km/s/Mpc, M_B^0 = -19.253 and
 a_B = 0.714158 (R22 Table 5, baseline). In R22 the Hubble-flow rows of the linear system read
-y = m_B^0 - 5 log10(c z {...}) - 25 = M_B^0 - 5 log10 H0. Eq. (4) is the third-order expansion of the luminosity
+y = m_B^0 - 5 log10(c z {...}) - 25 = M_B^0 - 5 log10 H0. R22 Eq. (4) is the third-order expansion of the luminosity
 distance of a spatially flat model, H0 D_L / c = z [1 + (1 - q0) z/2 - (1 - q0 - 3 q0^2 + j0) z^2/6 + O(z^3)].
 Replacing the bracket by another distance law D(z) = H0 D_L / c with M_B^0 fixed changes log10 H0 by the weighted
 mean of log10[D(z)/D_ref(z)] over the Hubble-flow sample.
@@ -117,7 +117,7 @@ def main():
         five_log_h0, err, mb = r22_system(args.shoes_dir)
         a_b = five_log_h0/5 - 0.2*mb - 5
         print(f"R22 system: 5 log10 H0 = {five_log_h0:.4f} +- {err:.4f}, H0 = {10**(five_log_h0/5):.2f}, "
-              f"M_B = {mb:.3f}, a_B from Eq. (5) = {a_b:.6f}")
+              f"M_B = {mb:.3f}, a_B from R22 Eq. (5) = {a_b:.6f}")
         assert round(10**(five_log_h0/5), 2) == H0_R22 and round(mb, 3) == MB_R22 and abs(a_b - AB_R22) < 5e-6
 
     t = read_table(d / "Pantheon+SH0ES.dat")

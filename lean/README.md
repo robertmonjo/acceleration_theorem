@@ -17,15 +17,15 @@ lake env lean Audit.lean
 | file | manuscript | what is proved |
 |---|---|---|
 | `JetLemma.lean` | `lem:jet` | the cosmographic dictionary and its inverses, composition with an **exact** remainder, the two jet identities for an arbitrary base two-jet, their instance for the arc base `d` of the manuscript (`q_base = 0`, `j_base = 2`, the two-jet of `z − z²/2 + 0·z³`) and for the optical alternative `D_M` (`j_base = k − 1`, the two-jet of `z − z²/2 + (1/2 − k/6)z³`), the inversion `(q₀,j₀) → (c₁,c₂)` |
-| `ProjectionFactor.lean` | `def:projfactor`, `prop:sign`, `prop:finite` | `u(γ)=γ+αΔ'(0)γ²+o(γ²)` as an `IsLittleO`, the sign of `c₁` from the total derivative of the factor along the cone, `q_sec`, the expansive envelope |
+| `ProjectionFactor.lean` | `def:projfactor`, `prop:sign` | `u(γ)=γ+αΔ'(0)γ²+o(γ²)` as an `IsLittleO`, the sign of `c₁` from the total derivative of the factor along the cone, `q_sec`, the expansive envelope |
 | `Regularity.lean` | `prop:regularity` | the `C²` ⟺ `c₁=0` dichotomy, **in full**, with the bracket and both directions |
-| `Closedness.lean` | `prop:closedness` | **the packing argument, proved** |
+| `Closedness.lean` | `sec:assumptions` | **the packing argument, proved** |
 | `Densities.lean` | `prop:densities`, `cor:bridge` | the attributed densities for any base jerk: existence **and uniqueness**, and with the arc base, `j_base = 2`, the forms `Ω_m = 4c₂ − 8c₁²`, `Ω_r = 6c₁² − c₁ + 1/2 − 3c₂`, `Ω_Λ = 2c₁² + c₁ − c₂ + 1/2`, independent of `k`; with the optical alternative, `j_base = k − 1`, the forms `Ω_m = 2 − 2k/3 + 4c₂ − 8c₁²`, `Ω_r = 6c₁² − c₁ + (k−2)/2 − 3c₂`, `Ω_Λ = 2c₁² + c₁ − c₂ + k/6`; the locus, `Ω_m = ⅔(1+q_app)`, `j_app = 1` |
-| `Reduction.lean` | `prop:tangency`, `cor:double-root-acceleration` | the **second derivative test** (which Mathlib lacks), the tangency; `c1Crit` is a **definition**, proved to be the vertex of the attributed radiation along the power class, with the double root at `k w₃ = 1/6 − ϖ²/216` in the arc base, **positive for `0 < k ≤ 4`** (through `γ_k > 3√k/4`) and **strictly largest at `k = 1` on `1 ≤ k ≤ 4`** (`w3CritArc_lt_one`, through `4πx ≤ sin x (8πx − 18x + 3π)` on `[π/6, π/2]`), and at `k w₃ = (k−2)/6 − ϖ²/216` in the optical one, negative for `1 ≤ k ≤ 2`; `c₁^crit > 0` and `q^crit < 0` for every `k > 0`, and `q^crit = −2/9 − 1/π` at `k = 1` |
+| `Reduction.lean` | `prop:tangency`, `app:reduction` | the **second derivative test** (which Mathlib lacks), the tangency; `c1Crit` is a **definition**, proved to be the vertex of the attributed radiation along the power class, with the double root at `k w₃ = 1/6 − ϖ²/216` in the arc base, **positive for `0 < k ≤ 4`** (through `γ_k > 3√k/4`) and **strictly largest at `k = 1` on `1 ≤ k ≤ 4`** (`w3CritArc_lt_one`, through `4πx ≤ sin x (8πx − 18x + 3π)` on `[π/6, π/2]`), and at `k w₃ = (k−2)/6 − ϖ²/216` in the optical one, negative for `1 ≤ k ≤ 2`; `c₁^crit > 0` and `q^crit < 0` for every `k > 0`, and `q^crit = −2/9 − 1/π` at `k = 1` |
 | `MainTheorem.lean` | `prop:shift`, `thm:generalform` | the shift `q_app ≤ q_base`, and with the base two-jet of the cone `q_app = −2c₁`, the inferred jerk and the densities in the arc base, the bridge in either base, and the tolerance to irregularity, with the geometry as fields of a structure |
-| `Curvature.lean` | Appendices A.2 and B.2 | **Christoffel, Riemann, Ricci, Weyl**, which Mathlib lacks, and the convention theorems |
+| `Curvature.lean` | `app:weyl`, `app:ricci` | **Christoffel, Riemann, Ricci, Weyl**, which Mathlib lacks, and the convention theorems |
 | `HyperconeChart.lean` | `eq:metric` | the metric without square roots, the inverse **proved**, the derivatives **proved**, the Christoffels **proved**, and their derivatives in **all four** directions |
-| `HyperconeCurvature.lean` | Appendices A.2 and B.2 | Riemann, Ricci (all 16 components), the scalar, and **`C_tγtγ = sin²γ/(3cos γ(2−cos γ))`**, computed from the metric with no step assumed |
+| `HyperconeCurvature.lean` | `app:weyl`, `app:ricci` | Riemann, Ricci (all 16 components), the scalar, and **`C_tγtγ = sin²γ/(3cos γ(2−cos γ))`**, computed from the metric with no step assumed |
 
 ## Decisions worth knowing
 
@@ -45,11 +45,11 @@ lake env lean Audit.lean
 
 ## What is left
 
-**The bridge to Appendix A.2 is closed.** `weyl_tgtg` proves the identity, and two by-products fix the conventions: `scal_at_observer` gives the `-6k/t²` of B.2, the scalar of the Lagrangian analysis, which the reference spacetime of the optical base reproduces and that of the arc base does not (`scripts/check_arc_base.py`, part E), and `weyl_tgtg_pos` gives `C_tγtγ > 0`, the sign of `eq:weyl`.
+**Appendix `app:weyl`.** `weyl_tgtg` proves the identity, and two by-products fix the conventions: `scal_at_observer` gives the `-6k/t²` of Appendix `app:ricci`, the scalar of the Lagrangian analysis, which the reference spacetime of the optical base reproduces and that of the arc base does not (`scripts/check_arc_base.py`, part E), and `weyl_tgtg_pos` gives `C_tγtγ > 0`, the sign of `eq:weyl`.
 
 **Checked symbolically, not in Lean:** the comoving synchronous form (`prop:synchronous`), the projected metric `g'` with `D_L'/(1+z) = D_app` (`prop:projected`), and the curvature defect `³R' = −16c₁/χ + O(1)` at the observer (`rem:defect`). They are asserted by `scripts/check_projected_metric.py`.
 
-**Genuinely blocked:** `prop:cone`, `lem:geometry` and `prop:k-selection`. They need manifolds, conformal invariance of the Weyl tensor, and diffeomorphisms preserving causal cones. That is building differential geometry, not adding one more piece.
+**Not formalised:** `prop:cone`, `lem:geometry` and `prop:k-selection`. They need manifolds, conformal invariance of the Weyl tensor, and diffeomorphisms preserving causal cones. That is building differential geometry, not adding one more piece.
 
 ## Three tactical traps
 

@@ -7,11 +7,11 @@ definitions in the only form in which they can be stated today without building
 differential geometry from scratch: **algebraically**, over a field, from the component
 data of a chart.
 
-That is enough for the question this module exists to settle. Manuscript Appendix A.2
-writes `C_{trtr} < 0` and Appendix B.2 writes `R(t,0) = -6k/t²`, and an independent
-computation (`scripts/check_weyl_cartan_independent.py`) found the two signs incompatible.
-The candidates were the signature and the Riemann convention. The theorems below decide
-between them, and they decide it by proof rather than by example:
+That is enough to fix the sign conventions behind Appendices `app:weyl` and `app:ricci`,
+`C_{trtr} > 0` and `R(t,0) = -6k/t²`, which an independent computation
+(`scripts/check_weyl_cartan_independent.py`) also checks. The conventions that could change
+those signs are the signature and the Riemann convention, and the theorems below settle
+their effect by proof rather than by example:
 
 * `christoffel_neg_metric` and `riemannUp_of_christoffel_eq`
     flipping the signature leaves the Christoffel symbols, hence `R^a_{bcd}` and hence
@@ -21,8 +21,8 @@ between them, and they decide it by proof rather than by example:
 * `ricci_neg_riemann`, `weyl_neg_riemann`
     flipping the Riemann convention flips `Ric_{bd}` as well.
 
-So `Ric_{bd}` separates the two hypotheses, and the computation shows it flips: the
-discrepancy is the Riemann convention, not the signature.
+So `Ric_{bd}` separates the two conventions: a sign change of the Ricci tensor comes from
+the Riemann convention, not from the signature.
 -/
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Field.Basic
@@ -37,8 +37,8 @@ open Finset
 
 set_option linter.unusedSectionVars false
 
--- `CharZero` no es cosmetic: les definicions divideixen per 2 i per 6, i en
--- caracteristica 2 la conclusio de `ricci_decides` seria falsa.
+-- `CharZero` is not cosmetic: the definitions divide by 2 and by 6, and in
+-- characteristic 2 the conclusion of `ricci_decides` would be false.
 variable {K : Type*} [Field K] [CharZero K]
 
 /-- Coordinate index of a four-dimensional chart. -/

@@ -1,7 +1,7 @@
 /-
 The jet lemma of the apparent acceleration theorem.
 
-Manuscript: `theorem.tex`, Lemma `lem:jet` and Eq. `eq:jetgeneral`.
+Manuscript: Lemma `lem:jet` and Eq. `eq:jetgeneral`.
 
 The lemma is pure algebra on the first three coefficients of a distance series, and
 that is how it is formalised here: no property of the base enters, exactly as the

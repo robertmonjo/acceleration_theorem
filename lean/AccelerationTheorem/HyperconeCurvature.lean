@@ -2,7 +2,7 @@
 The curvature of the reconstruction, assembled from the pieces proved in
 `HyperconeChart.lean` through the definitions of `Curvature.lean`.
 
-This module closes the bridge to Appendix A.2. Everything below is computed from the
+This module connects the development to Appendix `app:weyl`. Everything below is computed from the
 metric: the connection was proved to be the Christoffel array of `gm`, its four
 directional derivatives were proved to be `dGam`, and from here on nothing is assumed at
 all. The target is the manuscript's Weyl component,
@@ -12,13 +12,12 @@ all. The target is the manuscript's Weyl component,
 which is **positive** on the admissible chart, since `cos gamma > 1/2` there, and is
 independent of `t`.
 
-Two by-products settle open questions in the manuscript:
+Two by-products fix the conventions:
 
 * `scal_at_observer`: the scalar curvature at the observer is `-6/t^2`, which is
-  Appendix B.2's `R(t,0) = -6k/t^2` at `k = 1`. B.2 is therefore in the convention used
-  here, which is the standard one.
-* `weyl_tgtg_pos`: the sign of the Weyl component is **positive**, whereas Appendix A.2
-  writes `C_{trtr} < 0`. A.2 is the statement that has to move.
+  `R(t,0) = -6k/t^2` of Appendix `app:ricci` at `k = 1`, so that appendix is in the
+  convention used here, which is the standard one.
+* `weyl_tgtg_pos`: the Weyl component is **positive**, the sign of `eq:weyl`.
 
 `Ric_{tt} = 0` for this metric, so that component cannot be used as the convention
 discriminator here; the discriminating theorem `ricci_decides` in `Curvature.lean` is a
@@ -100,8 +99,8 @@ theorem scal_eq (t γ θ : ℝ) (h : Admissible t γ θ) :
   field_simp
   ring
 
-/-- **At the observer the scalar curvature is `-6/t²`**, which is Appendix B.2's
-`R(t,0) = -6k/t²` at `k = 1`. -/
+/-- **At the observer the scalar curvature is `-6/t²`**, which is
+`R(t,0) = -6k/t²` of Appendix `app:ricci` at `k = 1`. -/
 theorem scal_at_observer (t : ℝ) (ht : t ≠ 0) :
     2 * (Real.cos 0 ^ 2 - 6 * Real.cos 0 + 2) /
       (t ^ 2 * Real.cos 0 ^ 2 * (2 - Real.cos 0) ^ 2) = -6 / t ^ 2 := by
@@ -142,7 +141,7 @@ theorem weyl_tgtg (t γ θ : ℝ) (h : Admissible t γ θ) :
 
 /-- **It is positive wherever the chart is admissible and the observer is not at the
 origin of the line of sight**, since `cos γ (2 - cos γ) > 0` whenever `cos γ > 0`. This is
-the sign Appendix A.2 has to be brought into line with. -/
+the sign of `eq:weyl` in Appendix `app:weyl`. -/
 theorem weyl_tgtg_pos (t γ θ : ℝ) (h : Admissible t γ θ) (hcp : 0 < Real.cos γ) :
     0 < Cw t γ θ 0 1 0 1 := by
   rw [weyl_tgtg t γ θ h]

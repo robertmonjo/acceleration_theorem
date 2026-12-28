@@ -128,7 +128,7 @@ print("   with j = 1 fixed and the three w_3   :  varrho in [%.3f, %.3f]" % (min
 vals_j = [varrho(q_of_Om(0.315), j, w3) for j in (0.5, 1.0, 1.5) for w3 in W3.values()]
 print("   adding j in [0.5, 1.5]               :  varrho in [%.3f, %.3f]" % (min(vals_j), max(vals_j)))
 print()
-print("   For contrast, Table 1 (tangency route) gives varrho in [0.8695, 1.0415].")
+print("   For contrast, the tangency route of Table tab:varrho gives varrho in [0.8695, 1.0415].")
 print("   => the d_L route is NOT narrower: it trades the tangency hypothesis for")
 print("      knowing w_3 AND measuring j, and j is exactly what is not well measured.")
 assert max(vals) - min(vals) > 1.0415 - 0.8695

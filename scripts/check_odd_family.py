@@ -1,10 +1,10 @@
 """q_0 and j_0 for a general ODD radial projection.
 
-F(gamma) = gamma + c2 gamma^3 + c3 gamma^5 + ...   (imparella <=> mapa C^inf a l'observador)
+F(gamma) = gamma + c2 gamma^3 + c3 gamma^5 + ...   (odd <=> C^inf map at the observer)
 r' = nu sin(gamma)  (comoving transverse radius of the spherical section)
-f_hat_r = nu F(gamma),  d_L = (1+z) f_hat_r / sqrt(A)   (Cor. 19)
+f_hat_r = nu F(gamma),  d_L = (1+z) f_hat_r / sqrt(A)   (eq:DM)
 
-Casos: estereografica c2=1/12, gnomonica c2=1/3, equidistant c2=0, equiarea c2=-1/24,
+Cases: stereographic c2=1/12, gnomonic c2=1/3, equidistant c2=0, equal-area c2=-1/24,
 with c2 free, to see where it enters.
 """
 import sympy as sp
@@ -15,7 +15,7 @@ b = sp.sqrt(1 - r**2 / nu**2)
 A = 2 * nu**2 * (b - 1) + 1
 N = 8
 
-# ln(1+z) exacte (Prop. 18) -> r'(z)
+# exact ln(1+z) (eq:lnzangle) -> r'(z)
 lnz = sp.series(sp.integrate(
     sp.series(sp.sqrt(1 - nu**2 * (1 - b)**2) / (b * A), r, 0, N).removeO(), r),
     r, 0, N).removeO()
@@ -40,11 +40,11 @@ def cosmography(F, label):
 
 
 print("=" * 78)
-print("familia imparella general  F = gamma + c2 gamma^3 + c3 gamma^5")
+print("general odd map  F = gamma + c2 gamma^3 + c3 gamma^5")
 print("=" * 78)
-q, j = cosmography(gam + c2 * gam**3 + c3 * gam**5, "F imparella general")
+q, j = cosmography(gam + c2 * gam**3 + c3 * gam**5, "general odd F")
 print()
-print("  q_0 depen de c2 o c3?  dq/dc2 =", sp.diff(q, c2), "   dq/dc3 =", sp.diff(q, c3))
+print("  does q_0 depend on c2 or c3?  dq/dc2 =", sp.diff(q, c2), "   dq/dc3 =", sp.diff(q, c3))
 assert sp.diff(q, c2) == 0 and sp.diff(q, c3) == 0
 print("  => q_0 does NOT depend on the choice within the odd class. PASS")
 print("  j_0 does depend on it:  dj/dc2 =", sp.simplify(sp.diff(j, c2)),

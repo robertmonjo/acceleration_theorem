@@ -1,8 +1,8 @@
 /-
 The projection factor, the sign of `c₁`, and the secant deceleration.
 
-Manuscript: `def:projfactor`, `prop:sign` (`eq:sign`, `eq:signineq`), and the secant
-form of `prop:finite`.
+Manuscript: `def:projfactor` and `prop:sign` (`eq:sign`, `eq:signineq`), and the secant
+deceleration at a finite distance.
 
 The projection factor of the manuscript is a function of the proper time `τ` of the comoving
 line and of the angle `γ'`. Here `Δ` is its restriction to the past light cone, a function of
@@ -95,9 +95,8 @@ theorem qApp_of_c1_neg {k α d : ℝ} (hk : 0 < k) (hα : 0 < α) (hd : 0 < d) :
 
 /-! ### The secant deceleration at a finite baseline
 
-Manuscript: `prop:finite` states that the inferred distance exceeds the base one at every
-finite distance. The quantity behind that statement is the secant deceleration of the
-identification,
+That the inferred distance exceeds the base one at a finite distance is a statement about
+the secant deceleration of the identification,
 
     q_sec(D) := -2 (F(D) - D) / D² ,
 
@@ -131,13 +130,12 @@ theorem qSec_eq_zero_iff {F : ℝ → ℝ} {D : ℝ} (hD : 0 < D) :
 
 /-! ### From the projection factor to expansiveness
 
-Manuscript `eq:expand` gives `Δ(γ') > 1` for `γ' > 0`, hence `u > γ'`; if the envelope
-does not contract, the identification is expansive and the previous lemma applies. The
-envelope hypothesis is stated here explicitly because `def:projfactor` does not contain
-it. -/
+A projection factor with `Δ(γ') > 1` for `γ' > 0` gives `u > γ'`; if the envelope does
+not contract, the identification is expansive and the previous lemma applies. Both
+hypotheses are stated here explicitly because `def:projfactor` contains neither. -/
 
 /-- If the projection factor exceeds one and the exponent is positive, the
-identification variable exceeds the angle. Manuscript: `u > γ'`. -/
+identification variable exceeds the angle, `u > γ'`. -/
 theorem uVar_gt {Δ : ℝ → ℝ} {α γ : ℝ} (hγ : 0 < γ) (hα : 0 < α) (hΔ : 1 < Δ γ) :
     γ < uVar Δ α γ := by
   have hpow : 1 < (Δ γ) ^ α := Real.one_lt_rpow_iff_of_pos (by linarith) |>.mpr (Or.inl ⟨hΔ, hα⟩)

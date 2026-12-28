@@ -22,9 +22,9 @@ G = [[[sp.cancel(sum(gi[a, l]*(dg[l][m][n] + dg[l][n][m] - dg[m][n][l]) for l in
 print("Christoffels done", flush=True)
 # R^a_{bcd} = d_c Gamma^a_{db} - d_d Gamma^a_{cb} + Gamma^a_{ce} Gamma^e_{db}
 #                                                    - Gamma^a_{de} Gamma^e_{cb} ,
-# indexed [a][b][c][d].  The earlier version of this line carried the last three indices
-# in the order (c, d, b), which is the same tensor relabelled but makes the contraction
-# below return -Ric_{bd}, and so negated the Weyl tensor.
+# indexed [a][b][c][d].  The order of the last three indices matters: (c, d, b) would be
+# the same tensor relabelled, but the contraction below would then return -Ric_{bd} and
+# negate the Weyl tensor.
 Rud = [[[[sp.cancel(sp.diff(G[a][s][m], X[n]) - sp.diff(G[a][n][m], X[s])
         + sum(G[a][n][l]*G[l][s][m] - G[a][s][l]*G[l][n][m] for l in range(4)))
         for s in range(4)] for n in range(4)] for m in range(4)] for a in range(4)]

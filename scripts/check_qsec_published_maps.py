@@ -11,7 +11,7 @@ and the projection factor `Delta^alpha` has already expanded before the envelope
 contracting envelope does not make the composition contract.
 
 This script computes `F(d) - d` and `q_sec(d) = -2(F(d)-d)/d^2` over the whole domain, at
-k = 1, for the projections inventoried in Cor. 4.6.
+k = 1, for the published projections of Corollary cor:mechanisms and Remark rem:envelopes.
 """
 import numpy as np
 
@@ -26,7 +26,7 @@ assert abs(U_STAR - 2.41611332) < 1e-7, U_STAR
 
 
 def pole_factor(g, g0, E=None):
-    """Delta = (1 - gamma'/gamma_0)^{-1} E(gamma'),  item (iii) of Cor. 4.6."""
+    """Delta = (1 - gamma'/gamma_0)^{-1} E(gamma'),  item 2 of Corollary cor:mechanisms."""
     base = 1.0 / (1.0 - g / g0)
     return base if E is None else base * E(g)
 
@@ -108,7 +108,7 @@ print()
 print("  This includes the arctan variant of Monjo 2018, whose envelope")
 print("  CONTRACTS: the projection factor expands far more than the envelope contracts.")
 print()
-print("  => the condition cal_F(u) >= u of Theorem 6.2 is SUFFICIENT, not NECESSARY.")
+print("  => the condition cal_F(u) >= u is SUFFICIENT for q_sec < 0, not NECESSARY.")
 print("     It does not separate the published projections: it separates none of them.")
 print()
 print("  The only real caveat is one of DOMAIN, not of sign: the artanh envelope is")

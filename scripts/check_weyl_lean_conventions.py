@@ -145,17 +145,17 @@ assert sp.simplify(S - 2 * (c**2 - 6 * c + 2) / (t**2 * c**2 * (2 - c) ** 2)) ==
 print("the scalar agrees with the closed form proved in Lean")
 
 # the tensor is t independent, which is the point of the chart
-assert sp.simplify(sp.diff(C0101, t)) == 0, "C_tgtg depen de t"
-print("C_tgtg es independent de t")
+assert sp.simplify(sp.diff(C0101, t)) == 0, "C_tgtg depends on t"
+print("C_tgtg is independent of t")
 
-# --- back to the r' chart of Appendix A.2 ----------------------------------------------
+# --- back to the r' chart of Appendix app:weyl ----------------------------------------------
 # r' = sin(gamma), so dr' = cos(gamma) dgamma and C_{t r t r} = C_{t g t g} / cos^2 gamma.
 rp = sp.symbols("rprime", positive=True)
 C_trtr = sp.simplify((C0101 / c**2).rewrite(sp.cos))
 C_trtr = sp.simplify(C_trtr.subs(sp.sin(g), rp).subs(sp.cos(g), sp.sqrt(1 - rp**2)))
 ser = sp.series(C_trtr, rp, 0, 6).removeO()
-print("C_trtr (serie) =", sp.expand(ser))
-a2_corrected = sp.Rational(1, 3) * rp**2 * (1 + rp**2)
-print("A.2 with the sign corrected, k=1 =", sp.expand(a2_corrected))
-assert sp.simplify(sp.expand(ser - a2_corrected)) == 0, sp.expand(ser - a2_corrected)
-print("agrees EXACTLY to O(r'^6): the magnitude in A.2 is right, the sign is not")
+print("C_trtr (series) =", sp.expand(ser))
+a2_closed = sp.Rational(1, 3) * rp**2 * (1 + rp**2)
+print("eq:weyl at k=1 =", sp.expand(a2_closed))
+assert sp.simplify(sp.expand(ser - a2_closed)) == 0, sp.expand(ser - a2_closed)
+print("agrees EXACTLY with eq:weyl to O(r'^6), sign included")

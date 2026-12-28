@@ -41,16 +41,16 @@ print("=" * 84)
 print("C. what does change")
 print("=" * 84)
 print("  (i) the relation between omega_r and the envelope (comoving arc as base, as in the PRD 2018):")
-print(f"      wrong : omega_r = 1/2 - 3k w_3/gamma_k^2  ->  at k=1, 1/2 - {float(3/(sp.pi/3)**2):.6f} w_3")
-print(f"      right : omega_r = 1/2 - 3k w_3            ->  at k=1, 1/2 - 3 w_3")
+print(f"      with k w_3/gamma_k^2 : omega_r = 1/2 - 3k w_3/gamma_k^2  ->  at k=1, 1/2 - {float(3/(sp.pi/3)**2):.6f} w_3")
+print(f"      with k w_3           : omega_r = 1/2 - 3k w_3            ->  at k=1, 1/2 - 3 w_3")
 for nm, v in [("identity, w_3 = 0", 0), ("arctan, w_3 = -1/12", sp.Rational(-1, 12)),
               ("critical (arc), w_3 = 0.0571010566", sp.Float("0.0571010566"))]:
     old = sp.Rational(1, 2) - 3*v/(sp.pi/3)**2
     new = sp.Rational(1, 2) - 3*v
-    print(f"      {nm:<30} wrong {float(old):+.6f}   right {float(new):+.6f}")
+    print(f"      {nm:<30} k w_3/gamma_k^2 {float(old):+.6f}   k w_3 {float(new):+.6f}")
 print()
 print("  (ii) the external check: the values published in PRD 2018 are omega_r = 1/2 and")
-print("       (2+k)/4 for w_3 = 0 and -1/12.  With the correct constant:")
+print("       (2+k)/4 for w_3 = 0 and -1/12.  With the constant k w_3:")
 for nm, v, target in [("w_3 = 0", 0, sp.Rational(1, 2)),
                       ("w_3 = -1/12", sp.Rational(-1, 12), (2 + k)/4)]:
     got = sp.simplify(sp.Rational(1, 2) - 3*k*v)

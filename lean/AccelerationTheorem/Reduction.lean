@@ -1,8 +1,8 @@
 /-
 Tangency to the radiation-free locus, and the double root.
 
-Manuscript: `prop:tangency` (`eq:tangency`), `cor:double-root-acceleration`, and the matching
-quadratic of Appendix `app:reduction` (`eq:critpower`).
+Manuscript: `prop:tangency` (`eq:tangency`) and the matching quadratic of Appendix
+`app:reduction` (`eq:critpower`), with the sign of the inferred deceleration at its double root.
 
 Mathlib has a first-derivative test at a local extremum but no second-derivative test,
 so the one needed here is proved: if a function has a local minimum at an interior point
@@ -145,7 +145,7 @@ theorem tangency_second_deriv_le (hδ : 0 < δ)
 
 /-! ### The double root gives apparent acceleration
 
-Manuscript `cor:double-root-acceleration`. -/
+Manuscript, Appendix `app:reduction`. -/
 
 /-- The chart angle `γ_k = arccos(1 - k/2)`. -/
 noncomputable def gammaK (k : ℝ) : ℝ := Real.arccos (1 - k / 2)
@@ -197,7 +197,7 @@ theorem c1Crit_pos {k : ℝ} (hk : 0 < k) : 0 < c1Crit k := by
   have : 0 < Real.sqrt k / (6 * gammaK k) := div_pos hs (by linarith)
   linarith
 
-/-- Manuscript `cor:double-root-acceleration`: the inferred deceleration at the double
+/-- Manuscript, Appendix `app:reduction`: the inferred deceleration at the double
 root is negative. -/
 theorem qCrit_neg {k : ℝ} (hk : 0 < k) : -2 * c1Crit k < 0 := by
   have := c1Crit_pos hk

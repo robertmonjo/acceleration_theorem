@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 """The time term of the projection factor, read off the observer metric itself.
 
-The manuscript needs `partial_t Delta|_0 < 0`, and the question is whether that is assumed or
-derived. It is derived, and from the two minimal assumptions alone, in three steps that this
-script checks.
+The sign `partial_t Delta|_0 < 0` of the time term is derived, not assumed: it follows from the
+assumptions of the paper alone, in three steps that this script checks.
 
-Step 1. The two assumptions give the cone of Proposition 3.1, hence the observer reconstruction
-of Eq. (5). In that metric the radial coordinate `r'` is comoving, the same label on every
+Step 1. The assumptions give the cone of Proposition prop:cone, hence the observer reconstruction
+of Eq. eq:metric. In that metric the radial coordinate `r'` is comoving, the same label on every
 slice, and the whole time dependence sits in the explicit factors `t/t_0`.
 
 Step 2. Therefore the proper radial distance to a fixed comoving label on the slice at time `t`
@@ -56,7 +55,7 @@ assert sp.simplify(ratio - t / t0) == 0
 print()
 print("   the same comoving label sits at (t/t_0) of today's distance, with k and the")
 print("   curvature cancelling exactly. THE PAST IS SMALLER, and it is a consequence of")
-print("   the two assumptions, through Proposition 3.1 and Eq. (5).")
+print("   the assumptions, through Proposition prop:cone and Eq. eq:metric.")
 
 print()
 print("=" * 78)

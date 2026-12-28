@@ -6,9 +6,9 @@ Part A isolates what the sign of the inferred deceleration actually needs. Since
 only `d_gamma' Delta > 0` there: a condition on the one-jet at a single point, not on the whole
 chart. Splitting the total derivative along the cone into its two terms, and using the null
 condition `d t / d gamma' < 0` of a backward-looking observer, the requirement becomes
-`partial_t Delta < 0`: the projection factor must decrease with cosmic time. The global clause
-of the definition, that the identification expand at every angle, is a separate and stronger
-statement, needed for the claim that the inferred distance exceeds the base one everywhere.
+`partial_t Delta < 0`: the projection factor must decrease with cosmic time. That the
+identification expand at every angle is a separate and stronger statement, needed only for the
+claim that the inferred distance exceeds the base one everywhere.
 
 Part B records the closed form of the critical exponent of the angular power class. The critical
 coefficient of the manuscript at `k=1` is `c_1* = 1/9 + 1/(6 gamma_k)` with `gamma_k = pi/3`, and
