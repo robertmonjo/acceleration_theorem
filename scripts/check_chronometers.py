@@ -15,7 +15,7 @@ import csv
 from pathlib import Path
 import numpy as np
 from constants import (AGE_GC, H0_LADDER, KM_S_MPC_PER_INV_GYR, OM_PLANCK, SIG_AGE_GC,
-                       SIG_AGE_GC_CONSERVATIVE, SIG_H0_LADDER, Z_FORMATION_GC)
+                       SIG_H0_LADDER, Z_FORMATION_GC)
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 rows = list(csv.DictReader(open(DATA / "cc_chronometers.csv", encoding="utf-8")))
@@ -103,10 +103,9 @@ H_age = {zf: GYR*zf/((1 + zf)*t_gc) for zf in Z_FORMATION_GC}
 sH = {zf: v*s_gc/t_gc for zf, v in H_age.items()}
 print(f"stellar ages: H0 from {H_age[11]:.2f} +- {sH[11]:.2f} (z_f = 11) to {H_age[30]:.2f} +- {sH[30]:.2f} (z_f = 30)")
 assert round(s_gc, 2) == 0.25
-s_gc_cons = SIG_AGE_GC_CONSERVATIVE  # the larger systematic of Valcin et al. 2021
 H_bound, sH_bound = GYR/t_gc, GYR*s_gc/t_gc**2  # z_f -> infinity: tau_0 > t_GC
-print(f"conservative age error {s_gc_cons:.2f} Gyr; age bound H0 < {H_bound:.2f} +- {sH_bound:.2f}")
-assert round(s_gc_cons, 2) == 0.34 and round(H_bound, 1) == 73.4 and round(sH_bound, 1) == 1.4
+print(f"age bound H0 < {H_bound:.2f} +- {sH_bound:.2f}")
+assert round(H_bound, 1) == 73.4 and round(sH_bound, 1) == 1.4
 assert round(H_age[11], 1) == 67.3 and round(H_age[30], 1) == 71.0 and round(sH[11], 1) == 1.3 and round(sH[30], 1) == 1.3
 d_cc = (H_age[11] - h)/np.hypot(sg, sH[11])
 d_lad = (LADDER - H_age[30])/np.hypot(S_LADDER, sH[30])

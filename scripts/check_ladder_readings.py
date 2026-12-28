@@ -5,16 +5,15 @@ what differs is which tau0 the other probes imply:
   H1  ladder = 1/age_Planck: the Planck age read as tau0 (extrinsic age), compared also with the chronometers read
       with the clocks of g, H = H0 (1 + z);
   H2  ladder = the probes read with the apparent shape E(z), the flat comparator without radiation with
-      Omega_m = 2(1 + q_app)/3: the hyperconical CMB (H_HMG(0) = 67.80 +- 0.34, check_clock_viewpoints.py), the
-      chronometers with the apparent shape, and the Planck age read as the apparent age F_t tau0.
-The hyperconical CMB value and the Planck age come from the same Planck data, so the H2 mean is a diagnostic of the
-tension between the ladder and the Planck-based readings, not a combination of independent probes: its mutual chi2 and
-its error are not used anywhere else. GLS with the full chronometer covariance, as in check_chronometers_apparent.py.
+      Omega_m = 2(1 + q_app)/3: the chronometers with the apparent shape and the Planck age read as the apparent
+      age F_t tau0.
+The H2 mean weights the two readings by their inverse variances; its mutual chi2 and its error are not used
+anywhere else. GLS with the full chronometer covariance, as in check_chronometers_apparent.py.
 """
 import csv
 from pathlib import Path
-from constants import (AGE_PLANCK, H0_HMG_CMB, H0_LADDER, KM_S_MPC_PER_INV_GYR, OM_APP, Q_APP,
-                       SIG_AGE_PLANCK, SIG_H0_HMG_CMB, SIG_H0_LADDER, T0_APP)
+from constants import (AGE_PLANCK, H0_LADDER, KM_S_MPC_PER_INV_GYR, OM_APP, Q_APP,
+                       SIG_AGE_PLANCK, SIG_H0_LADDER, T0_APP)
 
 import numpy as np
 
@@ -28,7 +27,6 @@ assert len(zc) == 38
 GYR = KM_S_MPC_PER_INV_GYR
 LADDER, S_LADDER = H0_LADDER, SIG_H0_LADDER
 AGE, S_AGE = AGE_PLANCK, SIG_AGE_PLANCK
-H_HMG, S_HMG = H0_HMG_CMB, SIG_H0_HMG_CMB
 OM = OM_APP
 OL = 1 - OM
 F_T = T0_APP
@@ -55,15 +53,15 @@ print(f"Ladder {LADDER} +- {S_LADDER} against:")
 print(f"  H1 Planck age as tau0  {age_tau0[0]:.2f} +- {age_tau0[1]:.2f}: {pull(lad, age_tau0):+.2f} sigma")
 print(f"     chronometers with the clocks of g {cc_g[0]:.2f} +- {cc_g[1]:.2f}: {pull(lad, cc_g):+.2f} sigma; "
       f"Planck age as tau0 against them {pull(age_tau0, cc_g):+.2f} sigma")
-intr = [(H_HMG, S_HMG), cc_app[:2], age_app]
+intr = [cc_app[:2], age_app]
 w = np.array([1 / s ** 2 for _, s in intr])
 mean = (np.sum(w * np.array([h for h, _ in intr])) / w.sum(), 1 / np.sqrt(w.sum()))
 chi_int = sum(((h - mean[0]) / s) ** 2 for h, s in intr)
-print(f"  H2 apparent-shape probes (two of them from the Planck data): CMB {H_HMG:.2f} +- {S_HMG:.2f}, chronometers "
+print(f"  H2 apparent-shape probes: chronometers "
       f"{cc_app[0]:.2f} +- {cc_app[1]:.2f}, Planck age as apparent age {age_app[0]:.2f} +- {age_app[1]:.2f}; "
-      f"mutual chi2 {chi_int:.2f} (2 dof), mean {mean[0]:.2f} +- {mean[1]:.2f}; ladder {pull(lad, mean):+.2f} sigma")
+      f"mutual chi2 {chi_int:.2f} (1 dof), mean {mean[0]:.2f} +- {mean[1]:.2f}; ladder {pull(lad, mean):+.2f} sigma")
 
 assert abs(F_T - 0.9585) < 5e-5
-assert abs(pull(lad, age_tau0) - 2.08) < 0.05 and abs(pull(lad, mean) - 4.7) < 0.3
+assert abs(pull(lad, age_tau0) - 2.08) < 0.05 and round(pull(lad, mean), 2) == 4.88
 assert round(cc_app[0], 2) == 68.74 and round(cc_g[0], 2) == 62.73
 print("ok")

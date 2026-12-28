@@ -20,22 +20,16 @@ Conditions checked:
   (b) finite acoustic horizon: r_s = int_{z*}^inf c_s A dz/(1+z) diverges for A = 1; with the cutoff, z_b < z*, it is
       the integrated-time horizon exactly, so theta* at fixed D_M(z*) is that of the integrated time;
   (c) chronometers: H_A shape (1+z)/A, GLS with the full covariance, as a function of z_b; for z_b <= 0.07 the fit is
-      that of the apparent reading exactly;
-  (d) joint full chi2 of ladder, chronometers and the hyperconical CMB (67.80 +- 0.34), as in check_clock_viewpoints.py:
-      flat within 1 for z_b <= 0.5, at least 9 higher for 0.75 <= z_b <= 3.
-The CMB value is taken from the pipeline, whose background is the integrated time at all z, which the cutoff
-reproduces for every z_b < z*. The low-z ISW is not recomputed. H_app: flat LCDM osculating the theorem,
-Omega_m = 2(1 + q_app)/3, plus radiation for (b). The two readings of the ladder are in check_ladder_readings.py.
+      that of the apparent reading exactly.
+The low-z ISW is not recomputed. H_app: flat LCDM osculating the theorem,
+Omega_m = 2(1 + q_app)/3, plus radiation for (b).
 """
 import csv
 from pathlib import Path
-from constants import (AGE_GC, H0_HMG_CMB, H0_LADDER, KM_S_MPC_PER_INV_GYR, OMBH2_PLANCK, OMEGA_GAMMA_H2,
-                       OMEGA_R_H2, OM_APP, Q_APP, SIG_AGE_GC, SIG_H0_HMG_CMB, SIG_H0_LADDER, T0_APP,
-                       Z_STAR_PLANCK)
+from constants import (OMBH2_PLANCK, OMEGA_GAMMA_H2, OMEGA_R_H2, OM_APP, Q_APP, Z_STAR_PLANCK)
 
 import numpy as np
 from scipy.integrate import quad
-from scipy.optimize import minimize_scalar
 
 ROOT = Path(__file__).resolve().parents[1]
 rows = list(csv.DictReader(open(ROOT / "data" / "cc_chronometers.csv", encoding="utf-8")))
@@ -44,13 +38,8 @@ Hc = np.array([float(r["H"]) for r in rows])
 Ci = np.linalg.inv(np.loadtxt(ROOT / "data" / "cc_covariance.csv", delimiter=","))
 assert len(zc) == 38 and zc.min() == 0.07
 
-GYR = KM_S_MPC_PER_INV_GYR
-LADDER, S_LADDER = H0_LADDER, SIG_H0_LADDER
-H_HMG, S_HMG = H0_HMG_CMB, SIG_H0_HMG_CMB
-T_GC, S_GC = AGE_GC, SIG_AGE_GC
 OM = OM_APP
 OL = 1 - OM
-F_T = T0_APP
 H_REF = 0.68                                    # reference h that turns omega_r into Omega_r
 OMEGA_R = OMEGA_R_H2 / H_REF ** 2               # photons and massless neutrinos
 OMB, OMG = OMBH2_PLANCK, OMEGA_GAMMA_H2
@@ -63,10 +52,6 @@ def gls(E):
     h = (E @ Ci @ Hc) / a
     r = Hc - h * E
     return float(h), float(1 / np.sqrt(a)), float(r @ Ci @ r)
-
-
-def pull(a, b):
-    return (a[0] - b[0]) / np.hypot(a[1], b[1])
 
 
 def E(z, rad=False):
@@ -177,28 +162,14 @@ for label, zb in (("A = 1 (homothetic)", np.inf), ("A = A_app", 0), ("cutoff z_b
     horizon[label] = (a, b)
     print(f"  {label:22s} {a:.6g}  {b:.6g}  ratio {b / rs_ref:.12f}")
 
-# (c), (d) chronometers and joint chi2
-print("\n(c)-(d) chronometers with H_A = (1+z)/(tau0 A); joint with ladder and hyperconical CMB")
-print("   z_b    H0_CC        chi2_CC  ladder   CMB    joint 1/tau0  full chi2   clock age/tau0  GC pull")
+# (c) chronometers
+print("\n(c) chronometers with H_A = (1+z)/(tau0 A)")
+print("   z_b    H0_CC        chi2_CC")
 grid = {}
-lad = (LADDER, S_LADDER)
 for zb in (0, 0.05, 0.07, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, np.inf):
-    h, s, c2 = gls((1 + zc) / A(zc, zb))
-    g = lambda x: A(x, zb) / (1 + x) ** 2
-    if 0 < zb < np.inf:
-        fage = quad(g, 0, zb / 5)[0] + quad(g, zb / 5, zb, limit=200)[0] + quad(g, zb, np.inf, limit=200)[0]
-    else:
-        fage = quad(g, 0, np.inf, limit=200)[0]
-
-    def q(x):
-        age = fage * GYR / x
-        return ((x - LADDER) / S_LADDER) ** 2 + ((x - h) / s) ** 2 + ((x - H_HMG) / S_HMG) ** 2 \
-            + min(0.0, (age - T_GC) / S_GC) ** 2
-    x = minimize_scalar(q, bounds=(50, 90), method="bounded", options={"xatol": 1e-9}).x
-    grid[zb] = (h, s, c2, q(x) + c2, fage)
-    print(f"  {zb:5.2f}  {h:6.2f} +- {s:4.2f}  {c2:6.2f}  {pull(lad, (h, s)):+6.2f}  "
-          f"{pull((H_HMG, S_HMG), (h, s)):+5.2f}  {x:8.2f}  {q(x) + c2:9.2f}  {fage:12.4f}  "
-          f"{(fage * GYR / x - T_GC) / S_GC:+6.2f}")
+    grid[zb] = gls((1 + zc) / A(zc, zb))
+    h, s, c2 = grid[zb]
+    print(f"  {zb:5.2f}  {h:6.2f} +- {s:4.2f}  {c2:6.2f}")
 
 # assertions
 assert jet["A = A_app"] < 2.3 and jet["power n = 1, z_t = 1"] < 3.3 and jet["power n = 2, z_t = 1"] > 3.7
@@ -209,12 +180,5 @@ for k in ("A = A_app", "cutoff z_b = 0.05", "cutoff z_b = 1", "cutoff z_b = 30")
     assert abs(b / a - 1) < 1e-4                       # converged (tail ~ 1/z_max): finite horizon
     assert b == rs_ref                                 # z_b < z*: the integrated-time horizon exactly
 assert abs(grid[0][2] - 23.77) < 0.05 and abs(grid[np.inf][2] - 25.85) < 0.05
-assert grid[0.05][:3] == grid[0][:3] and grid[0.07][:3] == grid[0][:3]   # z_b <= 0.07: the apparent reading exactly
-best = min(grid[zb][3] for zb in grid)
-early = [zb for zb in grid if zb <= 0.5]
-late = [zb for zb in grid if 0.75 <= zb < np.inf]
-print(f"joint chi2: {best:.2f} to {max(grid[zb][3] for zb in early):.2f} for z_b <= 0.5, at least "
-      f"{min(grid[zb][3] for zb in late):.2f} for 0.75 <= z_b <= 3, {grid[np.inf][3]:.2f} for A = 1")
-assert max(grid[zb][3] for zb in early) - best < 1.0 and min(grid[zb][3] for zb in late) - best > 9
-assert abs(grid[0][4] - F_T) < 1e-4 and abs(grid[np.inf][4] - 1.0) < 1e-4 and abs(grid[0.05][4] - F_T) < 1e-3
+assert grid[0.05] == grid[0] and grid[0.07] == grid[0]   # z_b <= 0.07: the apparent reading exactly
 print("ok")

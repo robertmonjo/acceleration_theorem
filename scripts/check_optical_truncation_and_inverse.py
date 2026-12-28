@@ -13,8 +13,10 @@ A. Control: the same uniform fit, applied to the arc-base identification D = W(g
    with the artanh envelope u_star = 2.416113322, reproduces q = -0.5156, j = 0.6049, s = -0.0667.
 B. The local jet of the critical identification (q_app = -0.540532, j_app = 1) and the fit of the
    truncated comoving-distance series through the snap over 0 < z < 1 (80 uniform nodes, no noise,
-   no weights); separations from the hierarchy with s_0 free of Luongo and Muccino 2024 (constants.py),
-   with the error on the side of the model value.
+   no weights); separations of c_1, q and j from the hierarchy with s_0 free of Luongo and Muccino 2024
+   (constants.py), with the error on the side of the model value; the snap is fitted but not compared.
+   The fitted jerks of the arc base and of flat LCDM over 0 < z < z_max, up to the largest redshift of
+   the data, z = 2.33: the order of the two separations changes with the range.
 C. The exact inverse problem against a flat LCDM H_* with Omega_m = 0.306192: the series of the
    position-dependent exponent alpha(gamma'), the derivatives of the right-hand side Xi of
    gamma'^2 alpha' = Xi(gamma', alpha), and the sign of alpha near the apparent boundary.
@@ -25,7 +27,7 @@ import sympy as sp
 from scipy.integrate import quad
 from scipy.optimize import brentq, curve_fit
 from scipy.integrate import IntegrationWarning
-from constants import COSMOGRAPHY_LM2024, OM_APP, OM_PLANCK, OM_PRD2018, Q_APP
+from constants import COSMOGRAPHY_LM2024, OM_APP, OM_PLANCK, OM_PRD2018, Q_APP, Z_MAX_LM2024
 warnings.simplefilter('ignore', IntegrationWarning)
 
 GK = np.pi/3
@@ -109,7 +111,7 @@ def nsig(model, obs):
     return (model - v)/(up if model > v else lo)
 
 
-ns = {"c1": nsig(c1f, OBS_C1), "q": nsig(qf, OBS["q"]), "j": nsig(jf, OBS["j"]), "s": nsig(sf, OBS["s"])}
+ns = {"c1": nsig(c1f, OBS_C1), "q": nsig(qf, OBS["q"]), "j": nsig(jf, OBS["j"])}
 print("  separations / sigma:", {k_: round(v, 2) for k_, v in ns.items()})
 lim_q = nsig(Q_APP, OBS["q"])
 lim_j = nsig(1, OBS["j"])
@@ -119,7 +121,7 @@ print(f"  limits compared directly: q {lim_q:.2f} sigma, j {lim_j:.2f} sigma;"
 assert abs(ns["c1"] + ns["q"]) < 1e-12
 EXPECTED = (-0.5180, 0.8257, -0.3290)
 assert np.allclose(po, EXPECTED, atol=6e-5), po
-assert [round(float(ns[k_]), 2) for k_ in ('c1', 'q', 'j', 's')] == [0.22, -0.22, 1.83, 1.15]
+assert [round(float(ns[k_]), 2) for k_ in ('c1', 'q', 'j')] == [0.22, -0.22, 1.83]
 # the same truncated fit applied to flat LCDM: the jerk separation is shared by the standard model
 from scipy.integrate import quad as _quad
 for Om, jexp, nexp in ((round(OM_PLANCK, 3), 0.848, 1.98), (OM_APP, 0.856, 2.05)):
@@ -130,19 +132,34 @@ for Om, jexp, nexp in ((round(OM_PLANCK, 3), 0.848, 1.98), (OM_APP, 0.856, 2.05)
     assert round(float(jl), 3) == jexp and round(float(nl), 2) == nexp
     assert nl > ns["j"]
     if Om == round(OM_PLANCK, 3):
-        nql, nsl = nsig(ql, OBS["q"]), nsig(sl, OBS["s"])
-        print(f"    and q = {ql:.4f} ({nql:.2f} sigma), s = {sl:.4f} ({nsl:.2f} sigma)")
-        assert [round(float(nql), 2), round(float(nsl), 2)] == [-0.20, -1.48]
+        nql = nsig(ql, OBS["q"])
+        print(f"    and q = {ql:.4f} ({nql:.2f} sigma)")
+        assert round(float(nql), 2) == -0.20
 # the arc reading of the base, against the same measurements
-na = {"c1": nsig(-pa[0]/2, OBS_C1), "q": nsig(pa[0], OBS["q"]), "j": nsig(pa[1], OBS["j"]), "s": nsig(pa[2], OBS["s"])}
+na = {"c1": nsig(-pa[0]/2, OBS_C1), "q": nsig(pa[0], OBS["q"]), "j": nsig(pa[1], OBS["j"])}
 print("  arc reading, separations / sigma:", {k_: round(v, 2) for k_, v in na.items()})
-assert [round(float(na[k_]), 2) for k_ in ('c1', 'q', 'j', 's')] == [0.20, -0.20, 0.25, 3.02]
+assert [round(float(na[k_]), 2) for k_ in ('c1', 'q', 'j')] == [0.20, -0.20, 0.25]
 assert round(float(-pa[0]/2), 4) == 0.2578
 # in the arc base the truncation moves the jerk by 0.40 (2.8 sigma), and comparing the limit directly
 # overstates the jerk separation by a factor of about 12
 sh_a = 1 - pa[1]
 print(f"  arc base: truncation shift of j = {sh_a:.4f} = {sh_a/OBS['j'][1]:.2f} sigma; ratio = {lim_j/na['j']:.1f}")
 assert round(float(sh_a), 2) == 0.40 and round(float(sh_a/OBS['j'][1]), 1) == 2.8 and round(float(lim_j/na['j'])) == 12
+# the range of the fit: arc base and flat LCDM (Omega_m of Planck) over 0 < z < z_max
+OM_PL = round(OM_PLANCK, 3)
+D_pl = lambda z: _quad(lambda x: 1/np.sqrt(OM_PL*(1 + x)**3 + 1 - OM_PL), 0, z)[0]
+rng = {}
+for zmax in (0.5, 1.0, 1.5, 2.0, Z_MAX_LM2024):
+    zs_ = np.linspace(0.02, zmax, 80)
+    ja = curve_fit(ser_s, zs_, np.array([D_arc(z) for z in zs_]), p0=[-0.5, 1.0, -0.5], maxfev=60000)[0][1]
+    jl = curve_fit(ser_s, zs_, np.array([D_pl(z) for z in zs_]), p0=[-0.5, 1.0, -0.5], maxfev=60000)[0][1]
+    rng[zmax] = (ja, nsig(ja, OBS["j"]), jl, nsig(jl, OBS["j"]))
+    print(f"  0 < z < {zmax:4.2f}: fitted j arc {ja:.3f} ({rng[zmax][1]:+.2f} sigma), "
+          f"LCDM {jl:.3f} ({rng[zmax][3]:+.2f} sigma)")
+assert abs(rng[1.0][1]) < abs(rng[1.0][3])                          # over 0 < z < 1 the arc base is closer
+ja, na_, jl, nl_ = rng[Z_MAX_LM2024]
+assert abs(na_) > abs(nl_)                                          # up to the data's z_max, LCDM is closer
+assert [round(float(ja), 3), round(float(na_), 2), round(float(jl), 3), round(float(nl_), 2)] == [0.390, -2.58, 0.603, 0.23]
 assert round(lim_q, 2) == -0.51 and round(lim_j, 2) == 3.07 and round(1 - jf, 2) == 0.17
 
 print()

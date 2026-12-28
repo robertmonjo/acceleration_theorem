@@ -43,7 +43,7 @@ lnz = sp.series(sp.integrate(sp.series(h(x), x, 0, N + 1).removeO(), (x, 0, g))
 lnz = sp.expand(lnz)
 for n in range(0, N + 1, 2):
     assert sp.simplify(lnz.coeff(g, n)) == 0
-# the same function from the companion's Eq. xi in r': with r' = nu sin(gamma') the integrand is
+# the same function from Eq. xi of the supplementary material in r': with r' = nu sin(gamma') the integrand is
 # nu sqrt(1 - (1-cos)^2/k)/g00, even in the angle
 xi_ang = nu*sp.sqrt(1 - (1 - sp.cos(x))**2/k)/g00(x)
 assert sp.simplify(xi_ang.subs(x, -x) - xi_ang) == 0

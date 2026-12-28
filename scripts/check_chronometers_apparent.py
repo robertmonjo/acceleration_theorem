@@ -9,8 +9,7 @@ so the fit has one parameter, H0 = 1/tau0, as the coasting fit of check_chronome
 Data and covariance as in check_chronometers.py. Reproduces the numbers of the chronometer paragraph of the theorem
 that depend on the apparent reading: the joint fit and its distance to the distance ladder (Riess et al. 2022,
 73.04 +- 1.04), the three subsets, the weight of Simon 2005, the effect of dropping the correlations (diag(C)) and
-also the systematic terms (diag(sigma_H^2)), each with its range of distances, the distance to the hyperconical CMB value
-(H_HMG(0) = 67.80 +- 0.34, check_clock_viewpoints.py), and the comparison with the age of the oldest globular clusters
+also the systematic terms (diag(sigma_H^2)), each with its range of distances, and the comparison with the age of the oldest globular clusters
 (Valcin et al. 2021, 13.32 +- 0.25 Gyr) for formation redshifts 11 <= z_f <= 30 (Cimatti and Moresco 2023): the clock
 age since z_f is tau0 (F_t - T(z_f)), with F_t = int_0^inf dz/((1+z)E) and T(z_f) = int_{z_f}^inf dz/((1+z)E).
 The fit is linear in H0 for the fixed shape, so every value is exact (GLS). The numbers that do not depend on the shape
@@ -23,8 +22,8 @@ import csv
 from pathlib import Path
 import numpy as np
 from scipy.integrate import quad
-from constants import (AGE_GC, H0_HMG_CMB, H0_LADDER, KM_S_MPC_PER_INV_GYR, OM_APP, OM_PLANCK, Q_APP,
-                       SIG_AGE_GC, SIG_H0_HMG_CMB, SIG_H0_LADDER, Z_FORMATION_GC)
+from constants import (AGE_GC, H0_LADDER, KM_S_MPC_PER_INV_GYR, OM_APP, OM_PLANCK, Q_APP,
+                       SIG_AGE_GC, SIG_H0_LADDER, Z_FORMATION_GC)
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 rows = list(csv.DictReader(open(DATA / "cc_chronometers.csv", encoding="utf-8")))
@@ -37,7 +36,6 @@ assert len(z) == 38 and C.shape == (38, 38)
 
 GYR = KM_S_MPC_PER_INV_GYR
 LADDER, S_LADDER = H0_LADDER, SIG_H0_LADDER
-CMB, S_CMB = H0_HMG_CMB, SIG_H0_HMG_CMB
 OM = OM_APP
 assert abs(Q_APP + 0.540532) < 1e-6 and abs(OM - 0.306312) < 1e-6
 
@@ -69,12 +67,11 @@ res = {}
 for name, m in subsets.items():
     h, sg, c2 = gls(m, sub(m), shape)
     d = (LADDER - h)/np.hypot(sg, S_LADDER)
-    dc = (h - CMB)/np.hypot(sg, S_CMB)
-    res[name] = (int(m.sum()), h, sg, c2, d, dc)
+    res[name] = (int(m.sum()), h, sg, c2, d)
     print(f"{name:22s} N={m.sum():2d}  H0 = {h:6.2f} +- {sg:4.2f}  chi2 = {c2:5.2f}  "
-          f"{d:.2f} sigma below the ladder, {dc:+.2f} sigma from the hyperconical CMB")
+          f"{d:.2f} sigma below the ladder")
 
-N, h, sg, c2, d, dc = res["all"]
+N, h, sg, c2, d = res["all"]
 coast = gls(subsets["all"], C, 1 + z)
 print(f"coasting reading for comparison: H0 = {coast[0]:.2f} +- {coast[1]:.2f}, chi2 = {coast[2]:.2f}; "
       f"apparent reading lowers chi2 by {coast[2] - c2:.2f}")
@@ -120,7 +117,7 @@ print(f"chronometers {'inside' if in_range else 'outside'} the age range; ladder
       f"clock age at the ladder {GYR*F_T/LADDER - t_gc:+.2f} Gyr from the clusters")
 
 assert N == 38 and round(h, 2) == 68.74 and round(sg, 2) == 2.56 and round(c2, 2) == 23.77
-assert round(d, 2) == 1.55 and abs(dc) < 0.5
+assert round(d, 2) == 1.55
 assert abs(F_T - F_T_exact) < 1e-9 and round(F_T, 4) == 0.9585
 assert res["no Loubser"][0] == 34 and res["no Simon, no Loubser"][0] == 26 and res["Moresco only"][0] == 15
 assert all(r[4] < 2.0 for r in res.values())

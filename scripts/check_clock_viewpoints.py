@@ -6,8 +6,6 @@ Data: data/cc_chronometers.csv and data/cc_covariance.csv (sources in check_chro
 External values:
   distance ladder   H0 = 73.04 +- 1.04 km/s/Mpc                           Riess et al. 2022, ApJL 934, L7
   Planck 2018       H0 = 67.36 +- 0.54 km/s/Mpc, age = 13.797 +- 0.023 Gyr  Planck Collaboration 2020, A&A 641, A6
-  hyperconical CMB  H_HMG(0) = 67.80 +- 0.34 km/s/Mpc, profile of the x0HMG fit to Planck TT over the fixed H_HMG(0)
-                    (cmb_hyperconical, h0_profile.py, release code unchanged; minimum and Delta chi2 = 1 interpolated)
   globular clusters age = 13.32 +- 0.25 Gyr (statistical and systematic in quadrature)
                                                                           Valcin et al. 2021, JCAP 08, 017
 Theorem: one local H0 = 1/tau0 for clocks and distances (g00(0) = 1, F'(0) = 1). The apparent Hubble function
@@ -21,7 +19,6 @@ Planck readings:
   intrinsic CMB        1/tau0 = H0_Planck
   age as tau0          1/tau0 = 1/age_Planck
   age as apparent age  1/tau0 = F_t/age_Planck
-  hyperconical CMB     1/tau0 = H_HMG(0) of the hyperconical CMB fit
 Ladder readings:
   ladder = 1/tau0      the slope of the distance at z -> 0, H_app(0) = 1/tau0 (F'(0) = 1)
   ladder = 1/t_app     the ladder reads 1/(F_t tau0), so that 1/tau0 = 73.04 F_t
@@ -36,8 +33,8 @@ import csv
 from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize_scalar
-from constants import (AGE_GC, AGE_PLANCK, H0_HMG_CMB, H0_LADDER, H0_PLANCK, KM_S_MPC_PER_INV_GYR, OM_APP,
-                       Q_APP, SIG_AGE_GC, SIG_AGE_PLANCK, SIG_H0_HMG_CMB, SIG_H0_LADDER, SIG_H0_PLANCK,
+from constants import (AGE_GC, AGE_PLANCK, H0_LADDER, H0_PLANCK, KM_S_MPC_PER_INV_GYR, OM_APP,
+                       Q_APP, SIG_AGE_GC, SIG_AGE_PLANCK, SIG_H0_LADDER, SIG_H0_PLANCK,
                        T0_APP)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,7 +50,6 @@ LADDER, S_LADDER = H0_LADDER, SIG_H0_LADDER
 H_PLANCK, S_PLANCK = H0_PLANCK, SIG_H0_PLANCK
 AGE, S_AGE = AGE_PLANCK, SIG_AGE_PLANCK
 T_GC, S_GC = AGE_GC, SIG_AGE_GC
-H_HMG, S_HMG = H0_HMG_CMB, SIG_H0_HMG_CMB
 OM = OM_APP
 OL = 1 - OM
 F_T = T0_APP
@@ -87,7 +83,6 @@ PLANCK = {
     "intrinsic CMB": lambda ft: (H_PLANCK, S_PLANCK),
     "age as tau0": lambda ft: (GYR/AGE, GYR*S_AGE/AGE**2),
     "age as apparent age": lambda ft: (F_T*GYR/AGE, F_T*GYR*S_AGE/AGE**2),
-    "hyperconical CMB": lambda ft: (H_HMG, S_HMG),
 }
 
 print("\none tau0 for ladder, chronometers, Planck and globular clusters (pulls in sigma)")
@@ -115,8 +110,4 @@ best = {l: min((k for k in table if k[0] == l), key=table.get) for l in LADDERS}
 assert all(best[l][1:] == ("apparent clocks", "age as tau0") for l in LADDERS)
 assert table[("ladder = 1/tau0", "clocks of g", "age as tau0")] - table[best["ladder = 1/tau0"]] > 10
 assert round(table[best["ladder = 1/tau0"]], 1) == 5.2
-full = {c: table[("ladder = 1/tau0", c, "hyperconical CMB")] + fits[c][2] for c in fits}
-print(f"hyperconical CMB, full chi2: clocks of g {full['clocks of g']:.2f}, apparent clocks {full['apparent clocks']:.2f},"
-      f" difference {full['clocks of g'] - full['apparent clocks']:.2f}")
-assert round(full["clocks of g"] - full["apparent clocks"], 1) == 7.6
 print("ok")

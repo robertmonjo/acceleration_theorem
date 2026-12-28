@@ -102,21 +102,20 @@ BLOCKS = [
          "1.9 or more; age_LCDM = tau0 needs plasma clocks 2.2 per cent faster than the projected ones"),
         ("check_clock_viewpoints.py",
          "chronometers read with the clocks of g or with H_app: at H0 = 73.04 fixed chi2 = 45.2 and 26.6; consistency "
-         "Q and full chi2 of ladder, chronometers, CMB and globular clusters for two ladder, two clock and four CMB "
-         "readings; with the hyperconical CMB the full chi2 favours the apparent clocks by 7.6"),
+         "Q and full chi2 of ladder, chronometers, Planck and globular clusters for two ladder, two clock and three "
+         "Planck readings"),
         ("check_integrated_time.py",
          "a lapse A(tau) = (1+z)/(tau0 H_app) keeps 1+z = tau0/tau, makes the chronometers read H_app and the radial "
          "coordinate give D_app (so no spatial projection is left); d ln A/d ln tau = q_app(z); keeping both "
          "applies the apparent history twice (distances +9 to +11 per cent)"),
         ("check_ladder_readings.py",
-         "diagnostic, not an independent combination (the hyperconical CMB and the Planck age share the Planck "
-         "data): the ladder against the Planck age read as tau0, 2.1 sigma, and against the apparent-shape "
-         "readings of the CMB, the chronometers and the Planck age, mean 67.92 +- 0.11, 4.9 sigma"),
+         "the ladder against the Planck age read as tau0, 2.1 sigma, and against the apparent-shape readings of the "
+         "chronometers and the Planck age, mean 67.93 +- 0.11, 4.9 sigma"),
         ("check_split_lapse.py",
          "Appendix app:densities: a lapse joined to (1+z)/H_app by an exact C-infinity cutoff equals it bit for bit "
          "from z_b = 0.05 < 0.07 on, is 1 near the observer (R_uu = 0 with its derivatives), has a transient "
-         "q_A = -1.24 in the junction, keeps the jet of g', and gives the integrated-time acoustic horizon; joint "
-         "chi2 flat for z_b <= 0.5"),
+         "q_A = -1.24 in the junction, keeps the jet of g', gives the integrated-time acoustic horizon, and leaves the "
+         "chronometer fit that of the apparent reading for z_b <= 0.07"),
         ("check_clock_escape_routes.py",
          "the cost of each way out of the chronometer test: a conical point of solid angle 0.74 x 4 pi, a "
          "formation drift of 0.7 Gyr by z = 1, a stellar-clock drift of 3.8e-11 per yr, or a lapse along the "
@@ -147,7 +146,8 @@ BLOCKS = [
         ("check_optical_matching_and_envelope.py",
          "alternative: jet, densities, matching quadratic and critical envelope in the optical base, and the common-envelope bound in both bases"),
         ("check_optical_truncation_and_inverse.py",
-         "the truncated fit against the cosmographic hierarchy in both bases, and the exact inverse problem in the optical base"),
+         "the truncated fit against the cosmographic hierarchy in both bases (c_1, q, j), its dependence on the range of the fit, "
+         "and the exact inverse problem in the optical base"),
         ("check_oblique_cone.py",
          "round slices do not give the cone by themselves: a tilted cone has round "
          "slices and straight causal comoving lines for k > 1; the radial comoving "

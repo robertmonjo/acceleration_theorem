@@ -69,10 +69,7 @@ Z_STAR_PLANCK = 1089.92                              # redshift of last scatteri
 # Age of the oldest globular clusters (Valcin et al. 2021, JCAP 08, 017), Gyr
 # ---------------------------------------------------------------------------------------------------------
 AGE_GC, SIG_AGE_GC_STAT, SIG_AGE_GC_SYS = 13.32, 0.10, 0.23
-SIG_AGE_GC_SYS_CONSERVATIVE = 0.33                   # the larger systematic given there, from the colour-magnitude
-                                                     # diagram alone (0.23 uses spectroscopic metallicities)
 SIG_AGE_GC = math.hypot(SIG_AGE_GC_STAT, SIG_AGE_GC_SYS)
-SIG_AGE_GC_CONSERVATIVE = math.hypot(SIG_AGE_GC_STAT, SIG_AGE_GC_SYS_CONSERVATIVE)
 Z_FORMATION_GC = (11.0, 30.0)                        # formation redshifts (Cimatti and Moresco 2023)
 
 # ---------------------------------------------------------------------------------------------------------
@@ -95,16 +92,11 @@ FT_MCS2023 = (0.935881, 0.951745, 0.9663756, 0.9579073, 0.963691, 0.971050)   # 
 SIGMA_T_MCS2023 = 2.416113322    # |sigma_t| at which c_alpha and c_omega vanish, Appendix A; quoted as (1)
 
 # ---------------------------------------------------------------------------------------------------------
-# Hyperconical CMB fit: H_HMG(0) in km/s/Mpc from the profile of the x0HMG fit to Planck TT over the fixed
-# H_HMG(0), minimum and Delta chi2 = 1 interpolated (Monjo, cmb_hyperconical analysis, h0_profile.py)
-# ---------------------------------------------------------------------------------------------------------
-H0_HMG_CMB, SIG_H0_HMG_CMB = 67.80, 0.34
-
-# ---------------------------------------------------------------------------------------------------------
 # Cosmography (Luongo and Muccino 2024, A&A 690, A40, Table V): series up to s0, DESI-BAO+OHD+SNe,
 # r_d = 148 Mpc (Delta = 0, the best r_d of that combination); (value, upper error, lower error)
 # ---------------------------------------------------------------------------------------------------------
 COSMOGRAPHY_LM2024 = {"q": (-0.50, 0.06, 0.08), "j": (0.57, 0.14, 0.07), "s": (-0.49, 0.14, 0.21)}
+Z_MAX_LM2024 = 2.33                      # largest redshift of their data (DESI DR1 Lya QSO BAO, z_eff = 2.33)
 
 # ---------------------------------------------------------------------------------------------------------
 # The theorem at k = 1 and varrho = 1 (power class, Table tab:varrho)
