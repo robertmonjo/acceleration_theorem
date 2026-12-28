@@ -30,6 +30,7 @@ coincidence; the resulting member is nonetheless worth naming because its number
 far from every determination in the table.
 """
 import sympy as sp
+from constants import OM_APP, OM_DESI_BAO, OM_PANTHEON
 
 t, t0, al, m = sp.symbols("t t_0 alpha m", positive=True)
 k, lam, g = sp.symbols("k lambda gamma", positive=True)
@@ -141,8 +142,8 @@ P6 = sp.simplify(sp_.coeff(g, 6).subs({al: a_sol, zeta: z_sol}) - sc_.coeff(g, 6
 print("   the agreement stops at the sixth order, residual %s" % sp.nsimplify(P6))
 assert P6 != 0
 print()
-print("   Omega_m = 4/9 = 0.4444 against 0.3063 for the power class and 0.2975 to")
-print("   0.3340 for the determinations: the most nearly conformal member of the")
+print(f"   Omega_m = 4/9 = 0.4444 against {OM_APP:.4f} for the power class and {OM_DESI_BAO:.4f} to")
+print(f"   {OM_PANTHEON:.4f} for the determinations: the most nearly conformal member of the")
 print("   family is the one furthest from every measurement.")
 
 print()

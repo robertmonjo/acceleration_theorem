@@ -263,7 +263,7 @@ BLOCKS = [
         ("check_envelope_conditions.py",
          "the conditions on W: w_2 is degenerate with varrho; the critical envelope is an arctan"),
         ("check_sigma_t_envelope.py",
-         "the sigma_t published in ApJ 2024 is the radiation-free envelope of the arc base, in closed form"),
+         "the sigma_t published in CQG 2023 (Appendix A of Ref. MonjoCS2023) is the radiation-free envelope of the arc base, in closed form"),
         ("check_prd2018_constants.py",
          "w_3 = -1/12 reproduces omega_r, omega_m and omega_Lambda of PRD 2018 (arc base), for every k"),
         ("check_c1_chain_rule.py",

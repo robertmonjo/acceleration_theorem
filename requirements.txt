@@ -6,3 +6,6 @@ scipy==1.11.4
 # Only for scripts/fig_cusp_visualisation.py, which is not part of run_all.py.
 matplotlib==3.6.3
 pillow==10.2.0
+# Only for scripts/check_ladder_cosmography.py, which reads the Pantheon+ and SH0ES data releases
+# and is not part of run_all.py; it runs with astropy 7.2.0.
+astropy==7.2.0

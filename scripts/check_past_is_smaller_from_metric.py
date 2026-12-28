@@ -2,22 +2,22 @@
 """The time term of the projection factor, read off the observer metric itself.
 
 The sign `partial_t Delta|_0 < 0` of the time term is derived, not assumed: it follows from the
-assumptions of the paper alone, in three steps that this script checks.
+assumptions of the paper alone, in three parts that this script checks.
 
-Step 1. The assumptions give the cone of Proposition prop:cone, hence the observer reconstruction
+First, the assumptions give the cone of Proposition prop:cone, hence the observer reconstruction
 of Eq. eq:metric. In that metric the radial coordinate `r'` is comoving, the same label on every
 slice, and the whole time dependence sits in the explicit factors `t/t_0`.
 
-Step 2. Therefore the proper radial distance to a fixed comoving label on the slice at time `t`
+Second, the proper radial distance to a fixed comoving label on the slice at time `t`
 is `(t/t_0)` times its value today. The past slice is smaller, in the literal sense that the
 same label sits closer, and the ratio is independent of `k` and of the curvature.
 
-Step 3. The observer assigns all events to ONE flat three-space, calibrated on the present
+Third, the observer assigns all events to ONE flat three-space, calibrated on the present
 slice. Carrying a slice of size `t/t_0` onto a plane calibrated at `t_0` therefore applies the
 magnification `t_0/t`, which exceeds one into the past and grows there. That is the projection
 factor at the observer, and its time derivative is negative.
 
-No step uses `k = 1`, and none uses the sign of the sectional curvature. Part D confirms this by
+None of the three uses `k = 1`, and none uses the sign of the sectional curvature. Part D confirms this by
 repeating the calculation with the curvature left symbolic.
 """
 import sympy as sp

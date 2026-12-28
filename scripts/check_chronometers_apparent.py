@@ -23,6 +23,8 @@ import csv
 from pathlib import Path
 import numpy as np
 from scipy.integrate import quad
+from constants import (AGE_GC, H0_HMG_CMB, H0_LADDER, KM_S_MPC_PER_INV_GYR, OM_APP, OM_PLANCK, Q_APP,
+                       SIG_AGE_GC, SIG_H0_HMG_CMB, SIG_H0_LADDER, Z_FORMATION_GC)
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 rows = list(csv.DictReader(open(DATA / "cc_chronometers.csv", encoding="utf-8")))
@@ -33,11 +35,10 @@ ref = np.array([r["reference_key"] for r in rows])
 C = np.loadtxt(DATA / "cc_covariance.csv", delimiter=",")
 assert len(z) == 38 and C.shape == (38, 38)
 
-GYR = 977.79
-LADDER, S_LADDER = 73.04, 1.04
-CMB, S_CMB = 67.80, 0.34
-Q_APP = -2/9 - 1/np.pi
-OM = 2*(1 + Q_APP)/3
+GYR = KM_S_MPC_PER_INV_GYR
+LADDER, S_LADDER = H0_LADDER, SIG_H0_LADDER
+CMB, S_CMB = H0_HMG_CMB, SIG_H0_HMG_CMB
+OM = OM_APP
 assert abs(Q_APP + 0.540532) < 1e-6 and abs(OM - 0.306312) < 1e-6
 
 
@@ -102,9 +103,9 @@ print("weights:", {k: round(v, 3) for k, v in weights.items()})
 # ages: the clocks read the apparent history, age today F_t tau0, age since z_f tau0 (F_t - T(z_f))
 F_T = quad(lambda x: 1/((1 + x)*E(x)), 0, np.inf, epsabs=1e-13, epsrel=1e-12)[0]
 F_T_exact = 2/(3*np.sqrt(1 - OM))*np.arcsinh(np.sqrt((1 - OM)/OM))
-T = {zf: quad(lambda x: 1/((1 + x)*E(x)), zf, np.inf, epsabs=1e-14, epsrel=1e-12)[0] for zf in (11, 30)}
-t_gc, s_gc = 13.32, float(np.hypot(0.10, 0.23))
-H_age = {zf: GYR*(F_T - T[zf])/t_gc for zf in (11, 30)}
+T = {zf: quad(lambda x: 1/((1 + x)*E(x)), zf, np.inf, epsabs=1e-14, epsrel=1e-12)[0] for zf in Z_FORMATION_GC}
+t_gc, s_gc = AGE_GC, SIG_AGE_GC
+H_age = {zf: GYR*(F_T - T[zf])/t_gc for zf in Z_FORMATION_GC}
 sH = {zf: v*s_gc/t_gc for zf, v in H_age.items()}
 H_bound = GYR*F_T/t_gc
 sH_bound = H_bound*s_gc/t_gc
@@ -137,12 +138,13 @@ sd = np.sqrt(np.diag(C))
 R_lb = (C/np.outer(sd, sd))[np.ix_(m_lb, m_lb)]
 corr_lb = sorted(R_lb[np.triu_indices(int(m_lb.sum()), 1)])
 dof = N - 1
-# Omega_m = 0.315 of the paragraph is the Planck 2018 value 0.3153 used in check_chronometers.py
-h315, _, c2_315 = gls(subsets["all"], C, np.sqrt(0.3153*(1 + z)**3 + 1 - 0.3153))
-c2_315r = gls(subsets["all"], C, np.sqrt(0.315*(1 + z)**3 + 1 - 0.315))[2]
+# Omega_m = 0.315 of the paragraph is the Planck 2018 value OM_PLANCK rounded to three decimals
+OM_R = round(OM_PLANCK, 3)
+h315, _, c2_315 = gls(subsets["all"], C, np.sqrt(OM_PLANCK*(1 + z)**3 + 1 - OM_PLANCK))
+c2_315r = gls(subsets["all"], C, np.sqrt(OM_R*(1 + z)**3 + 1 - OM_R))[2]
 print(f"dof = {dof}; Simon 2005 points: {int((ref == 'Simon2005').sum())}; Loubser 2025b correlations "
-      f"{', '.join(f'{c:.3f}' for c in corr_lb)}; Omega_m = 0.3153: H0 = {h315:.2f}, chi2 = {c2_315:.2f}, "
-      f"Delta chi2 = {c2 - c2_315:.2f} ({c2 - c2_315r:.2f} with 0.315 rounded)")
+      f"{', '.join(f'{c:.3f}' for c in corr_lb)}; Omega_m = {OM_PLANCK}: H0 = {h315:.2f}, chi2 = {c2_315:.2f}, "
+      f"Delta chi2 = {c2 - c2_315:.2f} ({c2 - c2_315r:.2f} with {OM_R} rounded)")
 assert dof == 37 and int((ref == "Simon2005").sum()) == 8
 assert len(corr_lb) == 3 and [round(c, 3) for c in corr_lb] == [0.776, 0.830, 0.932]
 assert round(corr_lb[0], 2) == 0.78 and round(corr_lb[-1], 2) == 0.93

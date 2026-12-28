@@ -30,6 +30,8 @@ Method.
 import csv
 from pathlib import Path
 import numpy as np
+from constants import (AGE_PLANCK, FT_MCS2023, H0_LADDER, H0_PLANCK, KM_S_MPC_PER_INV_GYR, OM_APP, OM_PLANCK,
+                       SIG_AGE_PLANCK, SIG_H0_LADDER, SIG_H0_PLANCK, T0_APP)
 
 ROOT = Path(__file__).resolve().parents[1]
 rows = list(csv.DictReader(open(ROOT/"data"/"cc_chronometers.csv", encoding="utf-8")))
@@ -39,12 +41,11 @@ C = np.loadtxt(ROOT/"data"/"cc_covariance.csv", delimiter=",")
 assert len(z) == 38 and C.shape == (38, 38)
 Ci = np.linalg.inv(C)
 
-GYR = 977.792                                  # km/s/Mpc per 1/Gyr
-LADDER, S_LADDER = 73.04, 1.04
-H_PLANCK, S_PLANCK, OM_PLANCK = 67.36, 0.54, 0.3153
-AGE, S_AGE = 13.797, 0.023
-FT_MCS2023 = (0.935881, 0.951745, 0.9663756, 0.9579073, 0.963691, 0.971050)
-FT_THEOREM, OM_THEOREM = 0.9585, 0.3063
+GYR = KM_S_MPC_PER_INV_GYR
+LADDER, S_LADDER = H0_LADDER, SIG_H0_LADDER
+H_PLANCK, S_PLANCK = H0_PLANCK, SIG_H0_PLANCK
+AGE, S_AGE = AGE_PLANCK, SIG_AGE_PLANCK
+FT_THEOREM, OM_THEOREM = T0_APP, OM_APP
 
 
 def gls(shape, data):
@@ -76,7 +77,7 @@ print("\n1. Shape factor of a flat LCDM fit")
 for label, om in (("Planck", OM_PLANCK), ("osculating", OM_THEOREM)):
     ratio_exact = gls(lcdm(om), f)[0]
     h_l = gls(lcdm(om), H)[0]
-    print(f"   Omega_m = {om} ({label}): exact coasting -> x{ratio_exact:.4f};"
+    print(f"   Omega_m = {om:.4f} ({label}): exact coasting -> x{ratio_exact:.4f};"
           f" measured LCDM/coasting = {h_l:.2f}/{h_c:.2f} = x{h_l/h_c:.4f}")
 om_grid = np.linspace(0.0, 1.0, 10001)
 c2_grid = [gls(lcdm(o), f)[2] for o in om_grid]
@@ -100,8 +101,8 @@ readings = {
     "intrinsic CMB": ([LADDER, h_c, H_PLANCK], [S_LADDER, s_c, S_PLANCK]),
     "age as tau0": ([LADDER, h_c, inv_age], [S_LADDER, s_c, s_inv_age]),
 }
-for ft in FT_MCS2023 + (FT_THEOREM,):
-    readings[f"ladder as 1/t_app, F_t = {ft}"] = ([LADDER*ft, h_c, inv_age], [S_LADDER*ft, s_c, s_inv_age])
+for ft, lab in [(v, str(v)) for v in FT_MCS2023] + [(FT_THEOREM, f"{FT_THEOREM:.4f}")]:
+    readings[f"ladder as 1/t_app, F_t = {lab}"] = ([LADDER*ft, h_c, inv_age], [S_LADDER*ft, s_c, s_inv_age])
 for name, (v, s) in readings.items():
     m, e, c2 = joint(v, s)
     pulls = ", ".join(f"{(x - m)/sx:+.2f}" for x, sx in zip(v, s))

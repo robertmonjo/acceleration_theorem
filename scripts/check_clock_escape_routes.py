@@ -20,14 +20,26 @@ on the cone of g_A a source of given redshift lies at another chi, and only func
      check_split_lapse.py give the rest (D_app reproduced, d ln A/d ln tau = q_app, chronometers 68.7).
 H_app: the flat LCDM that osculates the theorem (q_app = -0.540532); 1/tau0 = 68 km/s/Mpc for the units.
 """
+import csv
+from pathlib import Path
+from constants import H0_LADDER, KM_S_MPC_PER_INV_GYR, OM_APP, Q_APP
+
 import numpy as np
 from scipy.integrate import quad, solve_ivp
 
-GYR = 977.792
-H0_CC, H0_LADDER, H0_UNIT = 62.73, 73.04, 68.0
+GYR = KM_S_MPC_PER_INV_GYR
+H0_UNIT = 68.0                                  # 1/tau0 in km/s/Mpc, for the units only
 TAU0 = GYR / H0_UNIT
-Q_APP = -0.540532
-OM = 2 * (1 + Q_APP) / 3
+OM = OM_APP
+
+# H0 of the chronometers read with the clocks of g, H = H0 (1+z): the GLS fit of check_chronometers.py
+ROOT = Path(__file__).resolve().parents[1]
+rows = list(csv.DictReader(open(ROOT / "data" / "cc_chronometers.csv", encoding="utf-8")))
+f_cc = 1 + np.array([float(r["z"]) for r in rows])
+H_cc = np.array([float(r["H"]) for r in rows])
+Ci_cc = np.linalg.inv(np.loadtxt(ROOT / "data" / "cc_covariance.csv", delimiter=","))
+H0_CC = float((f_cc @ Ci_cc @ H_cc) / (f_cc @ Ci_cc @ f_cc))
+assert round(H0_CC, 2) == 62.73
 OL = 1 - OM
 
 

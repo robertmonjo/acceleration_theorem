@@ -25,10 +25,11 @@ import numpy as np
 import sympy as sp
 from scipy.integrate import quad, IntegrationWarning
 from scipy.optimize import brentq, minimize_scalar
+from constants import OM_PRD2018
 warnings.simplefilter('ignore', IntegrationWarning)
 
 GK = np.pi/3
-OMF = 0.306192
+OMF = OM_PRD2018
 USTAR = 6*np.pi*np.sqrt(2)/np.sqrt(32*np.pi**2 - 36*np.pi - 81)
 W3 = (32*np.pi**2 - 36*np.pi - 81)/(216*np.pi**2)
 assert abs(USTAR - 2.41611332) < 1e-8 and abs(W3 - 1/(3*USTAR**2)) < 1e-15 and round(W3, 6) == 0.057101
@@ -38,7 +39,7 @@ print("A. the series of the position-dependent exponent")
 print("=" * 90)
 g, x, zz = sp.symbols("gamma x z")
 OmS = sp.Symbol("Omega_m")
-OMV = sp.Rational(306192, 1000000)
+OMV = sp.Rational(str(OM_PRD2018))
 N = 6
 gk = sp.pi/3
 h = 1/(sp.sin(x) + sp.sqrt(1 - (1 - sp.cos(x))**2))

@@ -18,11 +18,12 @@ check_clock_viewpoints.py); the check does not depend on that choice beyond the 
 """
 import numpy as np
 from scipy.integrate import quad, solve_ivp
+from constants import OM_APP, Q_APP, T0_APP
 
-TAU0, Q_APP = 1.0, -0.540532
-OM = 2 * (1 + Q_APP) / 3
+TAU0 = 1.0
+OM = OM_APP
 OL = 1 - OM
-F_T = 2 / (3 * np.sqrt(OL)) * np.arcsinh(np.sqrt(OL / OM))
+F_T = T0_APP
 
 
 def E(z):

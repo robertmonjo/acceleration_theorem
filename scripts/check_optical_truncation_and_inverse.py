@@ -13,8 +13,8 @@ A. Control: the same uniform fit, applied to the arc-base identification D = W(g
    with the artanh envelope u_star = 2.416113322, reproduces q = -0.5156, j = 0.6049, s = -0.0667.
 B. The local jet of the critical identification (q_app = -0.540532, j_app = 1) and the fit of the
    truncated comoving-distance series through the snap over 0 < z < 1 (80 uniform nodes, no noise,
-   no weights); separations from the hierarchy with s_0 free (q_0 = -0.50 +- 0.07,
-   j_0 = 0.59 +- 0.10, s_0 = -0.48 +- 0.27).
+   no weights); separations from the hierarchy with s_0 free of Luongo and Muccino 2024 (constants.py),
+   with the error on the side of the model value.
 C. The exact inverse problem against a flat LCDM H_* with Omega_m = 0.306192: the series of the
    position-dependent exponent alpha(gamma'), the derivatives of the right-hand side Xi of
    gamma'^2 alpha' = Xi(gamma', alpha), and the sign of alpha near the apparent boundary.
@@ -25,13 +25,14 @@ import sympy as sp
 from scipy.integrate import quad
 from scipy.optimize import brentq, curve_fit
 from scipy.integrate import IntegrationWarning
+from constants import COSMOGRAPHY_LM2024, OM_APP, OM_PLANCK, OM_PRD2018, Q_APP
 warnings.simplefilter('ignore', IntegrationWarning)
 
 GK = np.pi/3
 ALPHA = np.pi/27 + 1/6
 U0 = 6*np.pi*np.sqrt(2)/np.sqrt(40*np.pi**2 + 36*np.pi + 81)
 W3 = -1/(3*U0**2)
-USTAR = 2.416113322
+USTAR = 6*np.pi*np.sqrt(2)/np.sqrt(32*np.pi**2 - 36*np.pi - 81)
 assert abs(ALPHA - 0.283021950) < 1e-9 and abs(U0 - 1.0985053) < 1e-7 and abs(W3 + 0.2762322767) < 1e-9
 
 
@@ -98,44 +99,51 @@ po = fit(D_opt)
 qf, jf, sf = po
 c1f = -qf/2
 print(f"  fitted over 0<z<1: c_1 = {c1f:.4f}, q = {qf:.4f}, j = {jf:.4f}, s = {sf:.4f}")
-OBS = {"c1": (0.250, 0.035), "q": (-0.50, 0.07), "j": (0.59, 0.10), "s": (-0.48, 0.27)}
-ns = {"c1": (c1f - OBS["c1"][0])/OBS["c1"][1], "q": (qf - OBS["q"][0])/OBS["q"][1],
-      "j": (jf - OBS["j"][0])/OBS["j"][1], "s": (sf - OBS["s"][0])/OBS["s"][1]}
+OBS = COSMOGRAPHY_LM2024
+OBS_C1 = (-OBS["q"][0]/2, OBS["q"][2]/2, OBS["q"][1]/2)     # c_1 = -q_0/2
+
+
+def nsig(model, obs):
+    """(model - observed)/sigma, with the error on the side of the model value."""
+    v, up, lo = obs
+    return (model - v)/(up if model > v else lo)
+
+
+ns = {"c1": nsig(c1f, OBS_C1), "q": nsig(qf, OBS["q"]), "j": nsig(jf, OBS["j"]), "s": nsig(sf, OBS["s"])}
 print("  separations / sigma:", {k_: round(v, 2) for k_, v in ns.items()})
-lim_q = (-0.540532108 - OBS["q"][0])/OBS["q"][1]
-lim_j = (1 - OBS["j"][0])/OBS["j"][1]
+lim_q = nsig(Q_APP, OBS["q"])
+lim_j = nsig(1, OBS["j"])
 print(f"  limits compared directly: q {lim_q:.2f} sigma, j {lim_j:.2f} sigma;"
       f" truncation shift of j = {1 - jf:.4f} = {(1 - jf)/OBS['j'][1]:.2f} sigma;"
       f" ratio of the two j separations = {lim_j/abs(ns['j']):.1f}")
 assert abs(ns["c1"] + ns["q"]) < 1e-12
 EXPECTED = (-0.5180, 0.8257, -0.3290)
 assert np.allclose(po, EXPECTED, atol=6e-5), po
-assert [round(float(ns[k_]), 2) for k_ in ('c1', 'q', 'j', 's')] == [0.26, -0.26, 2.36, 0.56]
+assert [round(float(ns[k_]), 2) for k_ in ('c1', 'q', 'j', 's')] == [0.22, -0.22, 1.83, 1.15]
 # the same truncated fit applied to flat LCDM: the jerk separation is shared by the standard model
 from scipy.integrate import quad as _quad
-for Om, jexp, nexp in ((0.315, 0.848, 2.58), (0.3063119, 0.856, 2.66)):
+for Om, jexp, nexp in ((round(OM_PLANCK, 3), 0.848, 1.98), (OM_APP, 0.856, 2.05)):
     D_l = lambda z, Om=Om: _quad(lambda x: 1/np.sqrt(Om*(1 + x)**3 + 1 - Om), 0, z)[0]
     ql, jl, sl = fit(D_l)
-    nl = (jl - OBS["j"][0])/OBS["j"][1]
+    nl = nsig(jl, OBS["j"])
     print(f"  flat LCDM, Omega_m = {Om:.4f}: fitted j = {jl:.4f}, {nl:.2f} sigma")
     assert round(float(jl), 3) == jexp and round(float(nl), 2) == nexp
     assert nl > ns["j"]
-    if Om == 0.315:
-        nql, nsl = (ql - OBS["q"][0])/OBS["q"][1], (sl - OBS["s"][0])/OBS["s"][1]
+    if Om == round(OM_PLANCK, 3):
+        nql, nsl = nsig(ql, OBS["q"]), nsig(sl, OBS["s"])
         print(f"    and q = {ql:.4f} ({nql:.2f} sigma), s = {sl:.4f} ({nsl:.2f} sigma)")
-        assert [round(float(nql), 2), round(float(nsl), 2)] == [-0.23, -1.19]
+        assert [round(float(nql), 2), round(float(nsl), 2)] == [-0.20, -1.48]
 # the arc reading of the base, against the same measurements
-na = {"c1": (-pa[0]/2 - OBS["c1"][0])/OBS["c1"][1], "q": (pa[0] - OBS["q"][0])/OBS["q"][1],
-      "j": (pa[1] - OBS["j"][0])/OBS["j"][1], "s": (pa[2] - OBS["s"][0])/OBS["s"][1]}
+na = {"c1": nsig(-pa[0]/2, OBS_C1), "q": nsig(pa[0], OBS["q"]), "j": nsig(pa[1], OBS["j"]), "s": nsig(pa[2], OBS["s"])}
 print("  arc reading, separations / sigma:", {k_: round(v, 2) for k_, v in na.items()})
-assert [round(float(na[k_]), 2) for k_ in ('c1', 'q', 'j', 's')] == [0.22, -0.22, 0.15, 1.53]
+assert [round(float(na[k_]), 2) for k_ in ('c1', 'q', 'j', 's')] == [0.20, -0.20, 0.25, 3.02]
 assert round(float(-pa[0]/2), 4) == 0.2578
-# in the arc base the truncation moves the jerk by 0.40 (4.0 sigma), and comparing the limit directly
-# overstates the jerk separation by a factor of about 27
+# in the arc base the truncation moves the jerk by 0.40 (2.8 sigma), and comparing the limit directly
+# overstates the jerk separation by a factor of about 12
 sh_a = 1 - pa[1]
 print(f"  arc base: truncation shift of j = {sh_a:.4f} = {sh_a/OBS['j'][1]:.2f} sigma; ratio = {lim_j/na['j']:.1f}")
-assert round(float(sh_a), 2) == 0.40 and round(float(sh_a/OBS['j'][1]), 1) == 4.0 and round(float(lim_j/na['j'])) == 27
-assert round(lim_q, 2) == -0.58 and round(lim_j, 2) == 4.10 and round(1 - jf, 2) == 0.17
+assert round(float(sh_a), 2) == 0.40 and round(float(sh_a/OBS['j'][1]), 1) == 2.8 and round(float(lim_j/na['j'])) == 12
+assert round(lim_q, 2) == -0.51 and round(lim_j, 2) == 3.07 and round(1 - jf, 2) == 0.17
 
 print()
 print("=" * 90)
@@ -144,7 +152,7 @@ print("=" * 90)
 g, x, zz = sp.symbols("gamma x z")
 OmS = sp.Symbol("Omega_m")
 Om = OmS
-OMV = sp.Rational(306192, 1000000)
+OMV = sp.Rational(str(OM_PRD2018))
 N = 6
 gk = sp.pi/3
 h = 1/(sp.sin(x) + sp.sqrt(1 - (1 - sp.cos(x))**2))
@@ -191,7 +199,7 @@ assert sp.diff(X1, a) == -2
 print("  Xi(0, alpha) = 0, dXi/dgamma'|_0 = -2 alpha + 67589 pi/375000, d^2 Xi/dgamma' dalpha = -2")
 
 # sign of alpha near the boundary: Phi -> 0 at gamma_k because D_M diverges and D_* stays finite
-OMF = 0.306192
+OMF = OM_PRD2018
 Dstar = lambda z: quad(lambda t: 1/np.sqrt(OMF*(1 + t)**3 + 1 - OMF), 0, z, epsabs=1e-13, epsrel=1e-13)[0]
 Dstar_inf = quad(lambda t: 1/np.sqrt(OMF*(1 + t)**3 + 1 - OMF), 0, np.inf)[0]
 Phin = lambda gv: gv*Dstar(np.expm1(lnz(gv)))/(np.sin(gv)/np.sqrt(2*np.cos(gv) - 1))

@@ -19,6 +19,7 @@ Numerical checks of the flat member (redshift, H_app, D_app) are in check_integr
 in check_split_lapse.py.
 """
 import sympy as sp
+from constants import OM_APP
 
 tau, chi, th, ph = sp.symbols("tau chi theta phi", positive=True)
 A = sp.Function("A")(tau)
@@ -76,7 +77,7 @@ assert sp.simplify(D[0, 0] - 2*qA*A**2) == 0 and all(sp.simplify(D[i, j]) == 0 f
 import numpy as np
 from scipy.integrate import solve_ivp, quad
 
-OM = 0.306312
+OM = OM_APP
 
 
 def lapse_flat(t):

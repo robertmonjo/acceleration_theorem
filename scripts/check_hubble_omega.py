@@ -7,15 +7,17 @@ This script carries the propagation out with the published numbers, so that the 
 displacement is computed rather than asserted.
 
     Planck 2018 TT,TE,EE+lowE+lensing:  H_0 = 67.36 +- 0.54,  Omega_m h^2 = 0.1430 +- 0.0011,
-                                        Omega_m = 0.315 +- 0.007
+                                        Omega_m = 0.3153 +- 0.0073
     SH0ES 2022:                         H_0 = 73.04 +- 1.04
 """
 import sympy as sp
+from constants import (H0_LADDER, H0_PLANCK, OMH2_PLANCK, OM_PLANCK, SIG_H0_LADDER, SIG_H0_PLANCK,
+                       SIG_OMH2_PLANCK, SIG_OM_PLANCK)
 
-H_P, sH_P = sp.Float("67.36"), sp.Float("0.54")
-wm, swm = sp.Float("0.1430"), sp.Float("0.0011")
-Om_P, sOm_P = sp.Float("0.315"), sp.Float("0.007")
-H_S, sH_S = sp.Float("73.04"), sp.Float("1.04")
+H_P, sH_P = sp.Float(str(H0_PLANCK)), sp.Float(str(SIG_H0_PLANCK))
+wm, swm = sp.Float(str(OMH2_PLANCK)), sp.Float(str(SIG_OMH2_PLANCK))
+Om_P, sOm_P = sp.Float(str(OM_PLANCK)), sp.Float(str(SIG_OM_PLANCK))
+H_S, sH_S = sp.Float(str(H0_LADDER)), sp.Float(str(SIG_H0_LADDER))
 
 print("=" * 88)
 print("A. the tension in the expansion rate")

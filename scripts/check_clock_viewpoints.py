@@ -36,6 +36,9 @@ import csv
 from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize_scalar
+from constants import (AGE_GC, AGE_PLANCK, H0_HMG_CMB, H0_LADDER, H0_PLANCK, KM_S_MPC_PER_INV_GYR, OM_APP,
+                       Q_APP, SIG_AGE_GC, SIG_AGE_PLANCK, SIG_H0_HMG_CMB, SIG_H0_LADDER, SIG_H0_PLANCK,
+                       T0_APP)
 
 ROOT = Path(__file__).resolve().parents[1]
 rows = list(csv.DictReader(open(ROOT/"data"/"cc_chronometers.csv", encoding="utf-8")))
@@ -45,16 +48,15 @@ C = np.loadtxt(ROOT/"data"/"cc_covariance.csv", delimiter=",")
 assert len(z) == 38 and C.shape == (38, 38)
 Ci = np.linalg.inv(C)
 
-GYR = 977.792
-LADDER, S_LADDER = 73.04, 1.04
-H_PLANCK, S_PLANCK = 67.36, 0.54
-AGE, S_AGE = 13.797, 0.023
-T_GC, S_GC = 13.32, 0.25
-H_HMG, S_HMG = 67.80, 0.34
-Q_APP = -0.540532
-OM = 2*(1 + Q_APP)/3
+GYR = KM_S_MPC_PER_INV_GYR
+LADDER, S_LADDER = H0_LADDER, SIG_H0_LADDER
+H_PLANCK, S_PLANCK = H0_PLANCK, SIG_H0_PLANCK
+AGE, S_AGE = AGE_PLANCK, SIG_AGE_PLANCK
+T_GC, S_GC = AGE_GC, SIG_AGE_GC
+H_HMG, S_HMG = H0_HMG_CMB, SIG_H0_HMG_CMB
+OM = OM_APP
 OL = 1 - OM
-F_T = 2/(3*np.sqrt(OL))*np.arcsinh(np.sqrt(OL/OM))
+F_T = T0_APP
 assert round(OM, 4) == 0.3063 and round(F_T, 4) == 0.9585
 
 SHAPES = {"clocks of g": (1 + z, 1.0), "apparent clocks": (np.sqrt(OM*(1 + z)**3 + OL), F_T)}
@@ -72,7 +74,7 @@ for name, (E, ft) in SHAPES.items():
     h, s, c2 = gls(E)
     c2_lad = float((H - LADDER*E) @ Ci @ (H - LADDER*E))
     fits[name] = (h, s, c2, ft)
-    print(f"{name:16s} H0 = {h:.2f} +- {s:.2f}, chi2 = {c2:.2f}; with H0 = 73.04 fixed chi2 = {c2_lad:.2f};"
+    print(f"{name:16s} H0 = {h:.2f} +- {s:.2f}, chi2 = {c2:.2f}; with H0 = {LADDER} fixed chi2 = {c2_lad:.2f};"
           f" ladder at {(LADDER - h)/np.hypot(S_LADDER, s):.2f} sigma")
 assert round(fits["clocks of g"][0], 1) == 62.7 and round(fits["apparent clocks"][0], 1) == 68.7
 

@@ -5,6 +5,7 @@ Test 1: does R of the hyperconical metric depend on r'?  A homogeneous FLRW has 
 Test 2: what are the two values of R, and what would equality require?
 """
 import sympy as sp
+from constants import OM_PRD2018
 
 t, r, th, nu = sp.symbols('t r theta nu', positive=True)
 ph = sp.Symbol('phi'); X = [t, r, th, ph]
@@ -58,8 +59,8 @@ print("     [from R = -6(a''/a + H^2) and a''/a = H_0^2(OL - Om/2) = -q H_0^2]")
 print("  equality  <=>  k = 1 - q  <=>  q = 1 - k")
 assert sp.solve(sp.Eq(-6*kk*H0**2, -6*(1 - q)*H0**2), q) == [1 - kk]
 print()
-Om = sp.Float('0.306192'); q0 = sp.Rational(3,2)*Om - 1
-print(f"  with the observed q_0 = {float(q0):.4f}:  k = 1 - q_0 = {float(1-q0):.4f}"
+Om = sp.Float(str(OM_PRD2018)); q0 = sp.Rational(3,2)*Om - 1
+print(f"  with q_0 = 3 Omega_m/2 - 1 at the Omega_m of PRD 2018, q_0 = {float(q0):.4f}:  k = 1 - q_0 = {float(1-q0):.4f}"
       f"  ->  nu = {float(1/sp.sqrt(1-q0)):.4f}")
 print(f"  with k = 1 (the value of PRD 2018):  equality would require q = 0.")
 assert abs(float(q0) + 0.540712) < 1e-6 and abs(float(1 - q0) - 1.540712) < 1e-6

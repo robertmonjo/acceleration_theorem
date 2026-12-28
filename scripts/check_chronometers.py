@@ -14,6 +14,8 @@ redshifts 11 <= z_f <= 30 (Cimatti and Moresco 2023), and the spatially flat LCD
 import csv
 from pathlib import Path
 import numpy as np
+from constants import (AGE_GC, H0_LADDER, KM_S_MPC_PER_INV_GYR, OM_PLANCK, SIG_AGE_GC,
+                       SIG_AGE_GC_CONSERVATIVE, SIG_H0_LADDER, Z_FORMATION_GC)
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 rows = list(csv.DictReader(open(DATA / "cc_chronometers.csv", encoding="utf-8")))
@@ -24,8 +26,8 @@ ref = np.array([r["reference_key"] for r in rows])
 C = np.loadtxt(DATA / "cc_covariance.csv", delimiter=",")
 assert len(z) == 38 and C.shape == (38, 38) and np.all(np.diff(z) >= 0)
 
-GYR = 977.79          # 1/Gyr in km/s/Mpc
-LADDER, S_LADDER = 73.04, 1.04
+GYR = KM_S_MPC_PER_INV_GYR
+LADDER, S_LADDER = H0_LADDER, SIG_H0_LADDER
 
 
 def gls(m, Cm):
@@ -96,12 +98,12 @@ print(f"without correlations: largest shift {shift:.2f}, largest narrowing facto
 assert round(shift, 1) <= 3.8 and round(narrow, 1) == 4.0
 
 # model-independent ages: in g the proper time since redshift z_f is tau_0 z_f/(1+z_f)
-t_gc, s_gc = 13.32, float(np.hypot(0.10, 0.23))
-H_age = {zf: GYR*zf/((1 + zf)*t_gc) for zf in (11, 30)}
+t_gc, s_gc = AGE_GC, SIG_AGE_GC
+H_age = {zf: GYR*zf/((1 + zf)*t_gc) for zf in Z_FORMATION_GC}
 sH = {zf: v*s_gc/t_gc for zf, v in H_age.items()}
 print(f"stellar ages: H0 from {H_age[11]:.2f} +- {sH[11]:.2f} (z_f = 11) to {H_age[30]:.2f} +- {sH[30]:.2f} (z_f = 30)")
 assert round(s_gc, 2) == 0.25
-s_gc_cons = float(np.hypot(0.10, 0.33))  # the more conservative systematic of Valcin et al. 2021
+s_gc_cons = SIG_AGE_GC_CONSERVATIVE  # the larger systematic of Valcin et al. 2021
 H_bound, sH_bound = GYR/t_gc, GYR*s_gc/t_gc**2  # z_f -> infinity: tau_0 > t_GC
 print(f"conservative age error {s_gc_cons:.2f} Gyr; age bound H0 < {H_bound:.2f} +- {sH_bound:.2f}")
 assert round(s_gc_cons, 2) == 0.34 and round(H_bound, 1) == 73.4 and round(sH_bound, 1) == 1.4
@@ -134,12 +136,12 @@ print(f"flat LCDM: Om = {om_l:.3f}, H0 = {h_l:.2f} -{lo:.2f} +{hi:.2f}, chi2 = {
 assert round(h_l, 1) == 66.3 and round(lo, 1) == 4.6 and round(hi, 1) == 4.5 and round(d_l, 1) == 1.4
 assert round(c2_l, 1) == 23.4 and round(c2 - c2_l, 1) == 2.5 and round(om_l, 2) == 0.35
 
-# one parameter with the LCDM shape: Om fixed at the Planck 2018 value (TT,TE,EE+lowE+lensing, 0.3153)
-E1 = np.sqrt(0.3153*(1 + z)**3 + 1 - 0.3153)
+# one parameter with the LCDM shape: Om fixed at the Planck 2018 value (TT,TE,EE+lowE+lensing)
+E1 = np.sqrt(OM_PLANCK*(1 + z)**3 + 1 - OM_PLANCK)
 A1 = E1 @ Ci @ E1
 h1, s1 = (E1 @ Ci @ H)/A1, 1/np.sqrt(A1)
 r1 = H - h1*E1
 c2_1, d_1 = float(r1 @ Ci @ r1), (LADDER - h1)/np.hypot(1/np.sqrt(A1), S_LADDER)
-print(f"LCDM with Om = 0.3153: H0 = {h1:.2f} +- {s1:.2f}, chi2 = {c2_1:.2f} (37 dof), {d_1:.2f} sigma below the ladder")
+print(f"LCDM with Om = {OM_PLANCK}: H0 = {h1:.2f} +- {s1:.2f}, chi2 = {c2_1:.2f} (37 dof), {d_1:.2f} sigma below the ladder")
 assert round(h1, 1) == 68.2 and round(s1, 1) == 2.5 and round(c2_1, 1) == 23.6 and round(d_1, 1) == 1.8
 print("ok")

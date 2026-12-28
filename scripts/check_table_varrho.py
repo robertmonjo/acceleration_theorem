@@ -13,6 +13,8 @@ Determinations of Omega_m (flat LCDM):
 Schemes of Monjo & Campoamor-Stursberg 2023 (CQG 40, 195006): Omega_m = 1/3 (local) and 0.297518 (global).
 """
 import sympy as sp
+from constants import (OM_DESI_BAO, OM_DESI_BAO_CMB, OM_MCS2023_GLOBAL, OM_PANTHEON, SIG_OM_DESI_BAO,
+                       SIG_OM_DESI_BAO_CMB, SIG_OM_PANTHEON)
 
 k = sp.Integer(1)
 gk = sp.acos(1 - k/2)                                # = pi/3
@@ -63,10 +65,10 @@ rows = {
     "power": row("Power class, Delta^alpha = (1 - g)^(-alpha)", rho=1),
     "centre": row("Perspective factor from the centre, zeta = 0", rho=gk),
     "local": row("Hyperconical model, local scheme", om=sp.Rational(1, 3)),
-    "pantheon": row("Obs: Pantheon+ SNe Ia alone", om="0.334", sig="0.018"),
-    "global": row("Hyperconical model, global scheme", om="0.297518"),
-    "desi": row("Obs: DESI DR2 BAO alone", om="0.2975", sig="0.0086"),
-    "desicmb": row("Obs: DESI DR2 BAO + CMB", om="0.3027", sig="0.0036"),
+    "pantheon": row("Obs: Pantheon+ SNe Ia alone", om=str(OM_PANTHEON), sig=str(SIG_OM_PANTHEON)),
+    "global": row("Hyperconical model, global scheme", om=str(OM_MCS2023_GLOBAL)),
+    "desi": row("Obs: DESI DR2 BAO alone", om=str(OM_DESI_BAO), sig=str(SIG_OM_DESI_BAO)),
+    "desicmb": row("Obs: DESI DR2 BAO + CMB", om=str(OM_DESI_BAO_CMB), sig=str(SIG_OM_DESI_BAO_CMB)),
 }
 print(f"  {'entry':<46} {'varrho':>16} {'c_1':>14} {'q_app':>15} {'Omega_m':>14}")
 for r in rows.values():

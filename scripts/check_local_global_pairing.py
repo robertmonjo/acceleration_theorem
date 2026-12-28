@@ -7,6 +7,8 @@ script pairs them and measures how close each pair is, so that the agreement is 
 than eyeballed.
 """
 import sympy as sp
+from constants import (OM_DESI_BAO, OM_MCS2023_GLOBAL, OM_MCS2023_LOCAL, OM_PANTHEON, SIG_OM_DESI_BAO,
+                       SIG_OM_PANTHEON)
 
 k = sp.Integer(1)
 gk = sp.acos(1 - k/2)
@@ -21,10 +23,10 @@ def rho_of_Om(om):
 
 
 PAIRS = [
-    ("local",  "Ref. MonjoCS2023, local scheme",  "0.333333",
-               "Pantheon+ SNe Ia alone",          "0.3340", "0.0180"),
-    ("global", "Ref. MonjoCS2023, global scheme", "0.297518",
-               "DESI DR2 BAO alone",              "0.2975", "0.0086"),
+    ("local",  "Ref. MonjoCS2023, local scheme",  str(OM_MCS2023_LOCAL),
+               "Pantheon+ SNe Ia alone",          str(OM_PANTHEON), str(SIG_OM_PANTHEON)),
+    ("global", "Ref. MonjoCS2023, global scheme", str(OM_MCS2023_GLOBAL),
+               "DESI DR2 BAO alone",              str(OM_DESI_BAO), str(SIG_OM_DESI_BAO)),
 ]
 
 print("=" * 94)
@@ -56,8 +58,8 @@ print()
 print("=" * 94)
 print("C. and the cross pairing, to see that the agreement is not automatic")
 print("=" * 94)
-rl_s, rl_d = rho_of_Om("0.333333"), rho_of_Om("0.3340")
-rg_s, rg_d = rho_of_Om("0.297518"), rho_of_Om("0.2975")
+rl_s, rl_d = rho_of_Om(PAIRS[0][2]), rho_of_Om(PAIRS[0][4])
+rg_s, rg_d = rho_of_Om(PAIRS[1][2]), rho_of_Om(PAIRS[1][4])
 cross1 = abs(float(rl_s - rg_d))
 cross2 = abs(float(rg_s - rl_d))
 print(f"  local scheme  against global determination : gap {cross1:.4f}")

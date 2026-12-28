@@ -17,7 +17,7 @@ C. the counterexample of Proposition (finite), Delta = (tau0/tau) cos^4 gamma' a
    hypotheses of Proposition (sign) and lies below one on 0.5275 < gamma' < 1.0357.
 D. the power class with the pole on the edge carrying the arctan envelope at u0 = 2 has F(d) > d on
    the whole chart exactly when alpha > 0.038517; the artanh envelope with the value
-   u* = 2.416113 of Monjo (2024) reaches d < 0.9014 (alpha = 1/2) and d < 0.7306 (alpha = 1).
+   u* = 2.416113 of Monjo and Campoamor-Stursberg (2023) reaches d < 0.9014 (alpha = 1/2) and d < 0.7306 (alpha = 1).
 E. Pantheon+ and DESI DR2 BAO differ by 1.83 sigma in Omega_m.
 F. contrast: reading the factor in the ambient time t along the cone, log(t0/t) = gamma'/sqrt(k)
    - gamma'^2/(2k) + ... carries a quadratic term, and the perspective factor would have
@@ -27,6 +27,7 @@ from scipy.optimize import brentq, minimize_scalar
 import numpy as np
 import mpmath as mp
 import sympy as sp
+from constants import OM_DESI_BAO, OM_PANTHEON, SIGMA_T_MCS2023, SIG_OM_DESI_BAO, SIG_OM_PANTHEON
 
 mp.mp.dps = 30
 g, k, ze, s = sp.symbols("gamma k zeta s", positive=True)
@@ -112,14 +113,15 @@ def excess(a):
 a_star = brentq(excess, 0.02, 0.06, xtol=1e-12)
 print(f"   arctan, u0 = 2: F(d) > d on the whole chart exactly when alpha > {a_star:.6f}")
 assert abs(a_star - 0.038517) < 5e-7
-ustar = mp.mpf("2.416113322")
+ustar = mp.mpf(str(SIGMA_T_MCS2023))
 for alpha, reach in ((mp.mpf(1)/2, "0.9014"), (1, "0.7306")):
     x = mp.re(mp.findroot(lambda x: x*(1 - x/gk_n)**(-alpha) - ustar, gk_n*0.8))
     print(f"   artanh, u* = {ustar}: alpha = {alpha}, d < {mp.nstr(x, 4)}")
     assert mp.nstr(x, 4) == reach
 
 print("\nE. Pantheon+ against DESI DR2 BAO in Omega_m")
-n = (mp.mpf("0.334") - mp.mpf("0.2975"))/mp.sqrt(mp.mpf("0.018")**2 + mp.mpf("0.0086")**2)
+n = ((mp.mpf(str(OM_PANTHEON)) - mp.mpf(str(OM_DESI_BAO)))
+     / mp.sqrt(mp.mpf(str(SIG_OM_PANTHEON))**2 + mp.mpf(str(SIG_OM_DESI_BAO))**2))
 print("   separation =", mp.nstr(n, 4), "sigma")
 assert abs(n - mp.mpf("1.830")) < 1e-3
 

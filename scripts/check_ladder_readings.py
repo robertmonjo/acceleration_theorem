@@ -13,6 +13,8 @@ its error are not used anywhere else. GLS with the full chronometer covariance, 
 """
 import csv
 from pathlib import Path
+from constants import (AGE_PLANCK, H0_HMG_CMB, H0_LADDER, KM_S_MPC_PER_INV_GYR, OM_APP, Q_APP,
+                       SIG_AGE_PLANCK, SIG_H0_HMG_CMB, SIG_H0_LADDER, T0_APP)
 
 import numpy as np
 
@@ -23,14 +25,13 @@ Hc = np.array([float(r["H"]) for r in rows])
 Ci = np.linalg.inv(np.loadtxt(ROOT / "data" / "cc_covariance.csv", delimiter=","))
 assert len(zc) == 38
 
-GYR = 977.792
-LADDER, S_LADDER = 73.04, 1.04                 # Riess et al. 2022, ApJL 934, L7
-AGE, S_AGE = 13.797, 0.023                      # Planck 2018, A&A 641, A6
-H_HMG, S_HMG = 67.80, 0.34                      # hyperconical CMB, H_HMG(0) profile (check_clock_viewpoints.py)
-Q_APP = -0.540532
-OM = 2 * (1 + Q_APP) / 3
+GYR = KM_S_MPC_PER_INV_GYR
+LADDER, S_LADDER = H0_LADDER, SIG_H0_LADDER
+AGE, S_AGE = AGE_PLANCK, SIG_AGE_PLANCK
+H_HMG, S_HMG = H0_HMG_CMB, SIG_H0_HMG_CMB
+OM = OM_APP
 OL = 1 - OM
-F_T = 2 / (3 * np.sqrt(OL)) * np.arcsinh(np.sqrt(OL / OM))
+F_T = T0_APP
 
 
 def gls(E):
@@ -50,7 +51,7 @@ age_tau0 = (GYR / AGE, GYR * S_AGE / AGE ** 2)
 age_app = (F_T * GYR / AGE, F_T * GYR * S_AGE / AGE ** 2)
 lad = (LADDER, S_LADDER)
 
-print("Ladder 73.04 +- 1.04 against:")
+print(f"Ladder {LADDER} +- {S_LADDER} against:")
 print(f"  H1 Planck age as tau0  {age_tau0[0]:.2f} +- {age_tau0[1]:.2f}: {pull(lad, age_tau0):+.2f} sigma")
 print(f"     chronometers with the clocks of g {cc_g[0]:.2f} +- {cc_g[1]:.2f}: {pull(lad, cc_g):+.2f} sigma; "
       f"Planck age as tau0 against them {pull(age_tau0, cc_g):+.2f} sigma")

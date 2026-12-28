@@ -7,7 +7,7 @@ Eqs. 5 and 9):
     R22 Eq. (5):  log10 H0 = 0.2 M_B^0 + a_B + 5
 
 with z the Hubble-diagram redshift, m_B^0 the standardized peak magnitude and M_B^0 the fiducial luminosity calibrated
-by the Cepheid hosts. R22 adopts q0 = -0.55, j0 = 1 and obtains H0 = 73.04 +- 1.04 km/s/Mpc, M_B^0 = -19.253 and
+by the Cepheid hosts. R22 adopts q0 = -0.55 and j0 = 1 (the j0 of Riess et al. 2016, ApJ 826, 56) and obtains H0 = 73.04 +- 1.04 km/s/Mpc, M_B^0 = -19.253 and
 a_B = 0.714158 (R22 Table 5, baseline). In R22 the Hubble-flow rows of the linear system read
 y = m_B^0 - 5 log10(c z {...}) - 25 = M_B^0 - 5 log10 H0. R22 Eq. (4) is the third-order expansion of the luminosity
 distance of a spatially flat model, H0 D_L / c = z [1 + (1 - q0) z/2 - (1 - q0 - 3 q0^2 + j0) z^2/6 + O(z^3)].
@@ -44,13 +44,14 @@ Usage:
 """
 import argparse
 from pathlib import Path
+from constants import AB_LADDER, C_KM_S, H0_LADDER, J0_LADDER, MB_LADDER, Q0_LADDER, Q_APP, SIG_H0_LADDER
 
 import numpy as np
 
-C_KMS = 299792.458
-H0_R22, SIG_H0_R22 = 73.04, 1.04
-MB_R22, AB_R22 = -19.253, 0.714158
-Q0_R22, J0_R22 = -0.55, 1.0
+C_KMS = C_KM_S
+H0_R22, SIG_H0_R22 = H0_LADDER, SIG_H0_LADDER
+MB_R22, AB_R22 = MB_LADDER, AB_LADDER
+Q0_R22, J0_R22 = Q0_LADDER, J0_LADDER
 LN10 = np.log(10.0)
 
 
@@ -61,7 +62,7 @@ def cosmographic(q0, j0):
 
 CASES = [
     ("reference q0=-0.55, j0=1", cosmographic(Q0_R22, J0_R22)),
-    ("q0=-0.5405, j0=1", cosmographic(-0.5405, 1.0)),
+    (f"q0={Q_APP:.4f}, j0=1", cosmographic(Q_APP, 1.0)),
     ("q0=0, j0=0 (third order of flat coasting)", cosmographic(0.0, 0.0)),
     ("Milne z(1+z/2), exact", lambda z: z*(1 + z/2)),
     ("flat coasting (1+z)ln(1+z), exact", lambda z: (1 + z)*np.log1p(z)),

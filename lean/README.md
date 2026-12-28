@@ -55,4 +55,4 @@ lake env lean Audit.lean
 
 1. **`field_simp` leaves side goals** of the form `(…) ∨ True` that **the `<;>` chain never reaches**. A **separate** `all_goals simp` line at the end is needed.
 2. **The Pythagorean identity, in both variables.** The `(2,2)` case of the Ricci tensor needs `cos²θ = 1 − sin²θ` as well as `sin²γ = 1 − cos²γ`, and without it the failure looks like a `ring` error.
-3. **Associativity.** `simp` leaves `t²·(sin²γ·sin²x)` while the natural lemma builds `t²·sin²γ·sin²x`. The answer is not more tactics but **probing the exact shape** with a temporary file and `trace_state`, and building the term in that order.
+3. **Associativity.** `simp` leaves `t²·(sin²γ·sin²x)` while the natural lemma builds `t²·sin²γ·sin²x`. The answer is not more tactics but **probing the exact shape** with a scratch file and `trace_state`, and building the term in that order.

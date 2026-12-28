@@ -69,6 +69,8 @@ figures/       the cusp surface of the counterexample, static and animated
 data/          the cosmic-chronometer measurements and their covariance
 ```
 
+`scripts/constants.py` holds the unit conversions, computed from their definitions, every value taken from the literature with its unit and source, and the closed forms of the theorem at `k = 1` and `ϱ = 1`. The scripts take their inputs from it. `scripts/check_ladder_cosmography.py` reads the Pantheon+ and SH0ES data releases, which are not redistributed here, and is therefore not part of `run_all.py`.
+
 `data/cc_chronometers.csv` lists the 38 chronometer measurements used by `check_chronometers.py`, with the journal and DOI of each, in the order of `data/cc_covariance.csv`. The covariance adds to the published errors the initial-mass-function, stellar-library and population-synthesis terms common to the Moresco 2012, 2015 and 2016 points (Moresco et al. 2020) and the published correlations between the three points of Loubser et al. 2025b, applied to their total errors.
 
 The figures are produced by `scripts/fig_cusp_visualisation.py`, which is not a check and therefore does not appear in `run_all.py`. The manuscript is not part of this repository; the scripts refer to its equations by label.
@@ -220,7 +222,7 @@ One row per script, generated from `scripts/run_all.py`, which is what runs them
 | `check_varrho_bound.py` | the bound on varrho from non-negativity of the densities |
 | `check_envelope_constant.py` | the constant the envelope contributes is k w_3 |
 | `check_envelope_conditions.py` | the conditions on W: w_2 is degenerate with varrho; the critical envelope is an arctan |
-| `check_sigma_t_envelope.py` | the sigma_t published in ApJ 2024 is the radiation-free envelope of the arc base, in closed form |
+| `check_sigma_t_envelope.py` | the sigma_t published in CQG 2023 (Appendix A of Ref. MonjoCS2023) is the radiation-free envelope of the arc base, in closed form |
 | `check_prd2018_constants.py` | w_3 = -1/12 reproduces omega_r, omega_m and omega_Lambda of PRD 2018 (arc base), for every k |
 | `check_c1_chain_rule.py` | alpha goes to the factor or to the exponent, never to both |
 | `check_props_42_43_steps.py` | every step of Propositions 4.2 and 4.3 |

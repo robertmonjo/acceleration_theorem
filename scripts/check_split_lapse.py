@@ -29,6 +29,9 @@ Omega_m = 2(1 + q_app)/3, plus radiation for (b). The two readings of the ladder
 """
 import csv
 from pathlib import Path
+from constants import (AGE_GC, H0_HMG_CMB, H0_LADDER, KM_S_MPC_PER_INV_GYR, OMBH2_PLANCK, OMEGA_GAMMA_H2,
+                       OMEGA_R_H2, OM_APP, Q_APP, SIG_AGE_GC, SIG_H0_HMG_CMB, SIG_H0_LADDER, T0_APP,
+                       Z_STAR_PLANCK)
 
 import numpy as np
 from scipy.integrate import quad
@@ -41,18 +44,17 @@ Hc = np.array([float(r["H"]) for r in rows])
 Ci = np.linalg.inv(np.loadtxt(ROOT / "data" / "cc_covariance.csv", delimiter=","))
 assert len(zc) == 38 and zc.min() == 0.07
 
-GYR = 977.792
-LADDER, S_LADDER = 73.04, 1.04                 # Riess et al. 2022, ApJL 934, L7
-H_HMG, S_HMG = 67.80, 0.34                      # hyperconical CMB, H_HMG(0) profile (check_clock_viewpoints.py)
-T_GC, S_GC = 13.32, 0.25                        # Valcin et al. 2021, JCAP 08, 017
-Q_APP = -0.540532
-OM = 2 * (1 + Q_APP) / 3
+GYR = KM_S_MPC_PER_INV_GYR
+LADDER, S_LADDER = H0_LADDER, SIG_H0_LADDER
+H_HMG, S_HMG = H0_HMG_CMB, SIG_H0_HMG_CMB
+T_GC, S_GC = AGE_GC, SIG_AGE_GC
+OM = OM_APP
 OL = 1 - OM
-F_T = 2 / (3 * np.sqrt(OL)) * np.arcsinh(np.sqrt(OL / OM))
-H_REF = 0.68
-OMEGA_R = 4.15e-5 / H_REF ** 2                  # photons + 3 massless neutrinos, Omega_r h^2 = 4.15e-5
-OMB, OMG = 0.02237, 2.47e-5                     # omega_b (release3 fixed value), omega_gamma
-Z_STAR = 1090.0
+F_T = T0_APP
+H_REF = 0.68                                    # reference h that turns omega_r into Omega_r
+OMEGA_R = OMEGA_R_H2 / H_REF ** 2               # photons and massless neutrinos
+OMB, OMG = OMBH2_PLANCK, OMEGA_GAMMA_H2
+Z_STAR = Z_STAR_PLANCK
 Z_B = 0.05
 
 

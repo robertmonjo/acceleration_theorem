@@ -14,6 +14,7 @@ k = 1, nu = 1, t_0 = 1:
 import numpy as np
 from scipy.integrate import quad
 from scipy.optimize import brentq, least_squares
+from constants import Z_STAR_PLANCK
 
 gk = np.pi / 3.0
 alpha = 1.0
@@ -61,7 +62,7 @@ print("=" * 78)
 print("  %-22s %8s   %9s  %9s   %8s" % ("observation", "z", "gamma'", "g/gamma_k", "Delta"))
 for nom, z in [("SNe Ia, nearby", 0.01), ("SNe Ia, Pantheon+ peak", 0.3),
                ("SNe Ia, distant", 1.0), ("SNe Ia, limit (JWST)", 2.26),
-               ("BAO Lyman-alpha", 2.33), ("CMB, last scattering", 1089.9)]:
+               ("BAO Lyman-alpha", 2.33), ("CMB, last scattering", Z_STAR_PLANCK)]:
     g = g_of_z(z)
     print("  %-22s %8.2f   %9.6f  %9.6f   %8.3f" % (nom, z, g, g / gk, Delta(g)))
 
@@ -113,9 +114,9 @@ print("     and the residual says how far the shape departs, not just the jet.")
 
 # ---- CMB: the acoustic scale --------------------------------------------------
 print("\n" + "=" * 78)
-print("CMB MOCK:  comoving distance to last scattering, z = 1089.9")
+print(f"CMB MOCK:  comoving distance to last scattering, z = {Z_STAR_PLANCK}")
 print("=" * 78)
-zcmb = 1089.9
+zcmb = Z_STAR_PLANCK
 gcmb = g_of_z(zcmb)
 Dcmb = F(gcmb)
 print("  gamma'(z_cmb)            = %.9f   (%.3e short of gamma_k)" % (gcmb, gk - gcmb))

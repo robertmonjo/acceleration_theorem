@@ -79,7 +79,7 @@ print(f"   q(k) = {qb}")
 print(f"   j(k) = {jb}")
 assert qb == 0 and jb == 2
 
-# the optical base: D_M = r'/sqrt(g00), with r'(gamma) from step 1 and gamma = sqrt(k) u
+# the optical base: D_M = r'/sqrt(g00), with r'(gamma) from the inversion of part 2 and gamma = sqrt(k) u
 DM_u = sp.expand(sp.series((rG/sp.sqrt(2*(sp.sqrt(1 - k*rG**2) - 1)/k + 1)).subs(G, sp.sqrt(k)*u_sym),
                            u_sym, 0, 4).removeO())
 DMz = sp.expand(sp.series(DM_u.subs(u_sym, uz), z, 0, 4).removeO())

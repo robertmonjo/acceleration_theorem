@@ -10,7 +10,7 @@ satisfy it.
 Class of Remark rem:envelopes:     F(u) = u_0 * trig^{-1}(u / u_0)
   trig = identity (u_0 -> inf)   ->  F(u) = u            Monjo 2017 and Monjo 2018
   trig = tan,  trig^{-1} = arctan ->  F(u) = u_0 arctan(u/u_0)   Monjo 2018, u_0 = 2
-  trig = tanh, trig^{-1} = artanh ->  F(u) = u_0 artanh(u/u_0)   Monjo 2024, u_0 = i u_*
+  trig = tanh, trig^{-1} = artanh ->  F(u) = u_0 artanh(u/u_0)   Monjo and Campoamor-Stursberg 2023, u_0 = i u_*
 """
 import numpy as np
 

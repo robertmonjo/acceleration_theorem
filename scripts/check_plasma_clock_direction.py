@@ -4,26 +4,27 @@ The acoustic angle is theta* = r*/D_M with r* = int_{z*}^inf c_s dz/H_clk: the s
 plasma clocks, D_M(z*) only the projected radius. A flat LCDM fitted to theta* with the same omega_b and omega_c returns
 an H0 and an age; the reading "age as tau0" (D1) needs age_LCDM = tau0.
 
-Proxy for the projected history: flat LCDM with h = 0.674, so tau0 = 1/H0 and its own age is 0.952 tau0. z* is held at
-1090 (no recombination code), so the numbers give the direction and the size of the effect, not the fit.
+Proxy for the projected history: flat LCDM with the h of Planck 2018, so tau0 = 1/H0. z* is held at the Planck 2018
+value (no recombination code), so the numbers give the direction and the size of the effect, not the fit.
 
 Cases:
   clocks of g above z_c   H_clk = (1+z)/tau0 for z <= z_c and the projected H scaled continuously above z_c
   plasma clocks x k       H_clk = k H_proj for all z > z*
 
-Values: omega_b = 0.02237, omega_c = 0.1200, h = 0.674, z* = 1090 (Planck Collaboration 2020, A&A 641, A6);
-T_CMB = 2.7255 K (Fixsen 2009, ApJ 707, 916); N_eff = 3.046.
+Values (constants.py): omega_b, omega_c, h and z* of Planck 2018 (Planck Collaboration 2020, A&A 641, A6);
+omega_gamma from T_CMB (Fixsen 2009, ApJ 707, 916); N_eff = 3.046.
 """
 import numpy as np
 from scipy.integrate import quad
 from scipy.optimize import brentq
+from constants import C_KM_S, H0_PLANCK, OMBH2_PLANCK, OMCH2_PLANCK, OMEGA_GAMMA_H2, OMEGA_R_H2, Z_STAR_PLANCK
 
-C = 299792.458
-OB, OC = 0.02237, 0.1200
-OG = 2.4728e-5
-ORAD = OG*(1 + 0.2271*3.046)
-ZS = 1090.0
-H_BASE = 0.674
+C = C_KM_S
+OB, OC = OMBH2_PLANCK, OMCH2_PLANCK
+OG = OMEGA_GAMMA_H2
+ORAD = OMEGA_R_H2
+ZS = Z_STAR_PLANCK
+H_BASE = H0_PLANCK / 100
 H0 = 100*H_BASE
 TAU0 = 1/H0
 
