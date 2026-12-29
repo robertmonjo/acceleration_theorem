@@ -142,7 +142,7 @@ print("B. numerical contraction of the exact components, no truncation anywhere"
 print("=" * 84)
 ok = True
 for kv, tv, rv, thv in [(1, sp.Rational(7, 5), sp.Rational(1, 20), sp.Rational(3, 5)),
-                        (sp.Rational(1, 2), 2, sp.Rational(1, 25), 1),
+                        (3, 2, sp.Rational(1, 25), 1),
                         (sp.Rational(3, 2), sp.Rational(9, 10), sp.Rational(1, 30), sp.Rational(11, 10))]:
     sub = {k: kv, t: tv, r: rv, th: thv}
     Cn = zeros4()

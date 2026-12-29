@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """The apparent-acceleration theorem needs no particular k, and the attributed densities neither.
 
-A. The reconstruction, Eq. (metric), with b = cos(gamma') and g_00 = 1 + 2(b - 1)/k, is Lorentzian on the
-   whole chart for every k >= 1. For 1 <= k <= 2 the chart ends where g_00 vanishes, at
-   gamma_k = arccos(1 - k/2); for k > 2, g_00 >= 1 - 2/k > 0 and the chart ends at b = 0, gamma' = pi/2,
-   which is the value of arccos(1 - k/2) at k = 2.
+A. The reconstruction, Eq. (metricangle), with g_00 = 1 + 2(cos(gamma') - 1)/k, is Lorentzian on the whole chart
+   [0, gamma_k), gamma_k = arccos(1 - k/2), for every k in [1, 4). The (t, gamma') block has determinant
+   -(1/k)(1 - (1 - cos(gamma'))^2/k), negative where 1 - cos(gamma') < sqrt(k), and at the edge
+   1 - cos(gamma_k) = k/2 < sqrt(k) exactly when k < 4.
 B. The comoving arc is d(z) = z - z^2/2 + 0 z^3 + z^4/4 + (k/24 - 1/4) z^5 + ..., with q = 0 and
    j = 2; the base distance, the optical one D_M = r'/sqrt(g00), is
    D_M(z) = z - z^2/2 + (1/2 - k/6) z^3 + ..., so q_base = 0 and j_base = k - 1 for every k,
-   k > 2 included.
+   on the whole range 1 <= k < 4.
 C. The densities attributed through order z^2 carry k only through j_base:
    Omega_m = 2 - 2k/3 + 4 c_2 - 8 c_1^2 and Omega_r = 6 c_1^2 - c_1 + (k-2)/2 - 3 c_2 for every k,
    while the radiation-free relation Omega_m = 2(1 + q_app)/3 and j_app = 1 do not depend on k.
@@ -21,19 +21,19 @@ c1, c2, Om, Or = sp.symbols("c_1 c_2 Omega_m Omega_r")
 print("A. the chart")
 b = sp.cos(g)
 g00 = 1 + 2*(b - 1)/k
-# radial (t, r') block of Eq. (metric) at t = t0: det = -(g00 + r'^2)/b^2 with r' = nu sin(gamma)
-detblock = sp.simplify(-(g00 + sp.sin(g)**2/k)/b**2)
-for kv in (1, 1.5, 2, 2.5, 3, 10):
-    ends = sp.acos(1 - sp.Rational(kv).limit_denominator(100)/2) if kv <= 2 else sp.pi/2
+# (t, gamma') block of Eq. (metricangle) at t = t0: g_tt = g00, g_tgamma = -nu^2 sin(gamma), g_gammagamma = -nu^2
+detblock = sp.simplify(-g00/k - sp.sin(g)**2/k**2)
+assert sp.simplify(detblock + (1 - (1 - b)**2/k)/k) == 0
+for kv in (1, 1.5, 2, 2.5, 3, 3.9):
+    ends = sp.acos(1 - sp.Rational(kv).limit_denominator(100)/2)
     grid = [float(ends)*j/400 for j in range(1, 400)]
     ok_g00 = all(float(g00.subs({k: kv, g: x})) > 0 for x in grid)
     ok_det = all(float(detblock.subs({k: kv, g: x})) < 0 for x in grid)
     print(f"   k={kv:<4}  chart edge gamma={float(ends):.4f}  g00>0: {ok_g00}  Lorentzian: {ok_det}")
     assert ok_g00 and ok_det
-for kv in (2.5, 3, 10):
-    m = float(g00.subs({k: kv, g: sp.pi/2}))
-    assert abs(m - (1 - 2/kv)) < 1e-12 and m > 0
-print("   for k > 2, g00 at b = 0 equals 1 - 2/k > 0: the lapse never vanishes")
+    assert abs(float(g00.subs({k: kv, g: ends}))) < 1e-12
+    assert kv/2 < kv**0.5
+print("   g00 vanishes at the edge, and 1 - cos(gamma_k) = k/2 < sqrt(k) for 1 <= k < 4")
 
 print("\nB. the base series for general k")
 nu = 1/sp.sqrt(k)

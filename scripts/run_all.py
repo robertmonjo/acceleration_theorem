@@ -18,6 +18,8 @@ BLOCKS = [
         ("check_quadric_selection.py", "the cone selected by the two hypotheses"),
         ("check_affine_clock.py", "ambient time as an affine parameter of the comoving lines"),
         ("check_minimality_and_k.py", "independence and minimality of the hypotheses"),
+        ("check_curvature_range.py",
+         "range of k: the edge is a sphere of areal radius sqrt(1 - k/4) at infinite redshift, on the equator at k = 2, with Ricci scalar -8k/((4 - k) t^2), so that k = 4 is excluded; for k > 4 the antipode is reached at a finite redshift"),
     ]),
     ("B", "The observer's reconstruction", [
         ("check_ricci_base.py", "R(t,0) = -6k H_0^2 and R_UU = 0 identically"),
@@ -67,7 +69,7 @@ BLOCKS = [
          "at the observer the reconstruction is a w=-1/3 fluid with 8 pi G rho = "
          "3k H^2: k is the local density parameter, and critical density is k=1"),
         ("check_theorem_any_k.py",
-         "the reconstruction is Lorentzian on its chart for every k >= 1, q_base = 0 and "
+         "the reconstruction is Lorentzian on its chart for every k in [1, 4), q_base = 0 and "
          "j_base = k - 1 for every k, and the radiation-free relations do not depend on k"),
         ("check_cone_cumulants.py",
          "with the factor read in the proper time tau/tau0 = 1/(1+z), the perspective factor has "

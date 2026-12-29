@@ -1,6 +1,6 @@
 """A projection factor Delta = (x_0 - x_e)/(x - x_e) E(gamma'), x in {gamma', tau}, E even with E(0)=1:
 d log Delta / d gamma' at the observer = (dx/dgamma')/(x_e - x_0) > 0, and c1 = sqrt(k) alpha times that.
-x = gamma': 1/gamma_k (edge factor, n = 1). x = tau along the cone (1 <= k <= 4, where tau vanishes on the edge),
+x = gamma': 1/gamma_k (edge factor, n = 1). x = tau along the cone (1 <= k < 4, where tau vanishes on the edge),
 E = 1/cos: nu (perspective factor at zeta = 0), with shape varrho = sqrt(k) gamma_k.
 Counter-check: Delta = 1/(1 - gamma'^2/gamma_k^2) diverges on the chart only at the edge, but its mirror pole at
 -gamma_k (E not even) cancels the slope: c1 = 0."""

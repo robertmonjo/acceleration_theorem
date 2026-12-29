@@ -1,6 +1,6 @@
 {
   "title": "Theorem: finite affine cosmic time produces an apparent acceleration for isotropic comoving observers. Reproducibility package",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "upload_type": "software",
   "description": "<p>Python scripts that recompute every number of the paper, with assertions, and a Lean 4 formalisation of its algebraic and analytic steps. A single command, <code>python scripts/run_all.py</code>, runs every check and exits with status zero only if all of them pass. Values taken from the literature are collected, with their units and sources, in <code>scripts/constants.py</code>.</p>",
   "creators": [
